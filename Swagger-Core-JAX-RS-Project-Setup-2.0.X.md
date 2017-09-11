@@ -580,4 +580,4 @@ public class Bootstrap extends HttpServlet {
 
 ## What's Next?
 
-Now that you have everything hooked up, don't forget to add some [Annotations](https://github.com/swagger-api/swagger-core/wiki/Annotations-2.X) to your resources, so that those are added to your API definition.
+Now that you have everything hooked up, don't forget to add some [Annotations](Annotations-2.X) to your resources, so that those are added to your API definition.
