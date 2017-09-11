@@ -1,4 +1,4 @@
-#Swagger-Core JAX-RS Project Setup
+# Swagger-Core JAX-RS Project Setup
 
 **NOTE: swagger-core 2.0.X produces [OpenApi 3.0](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.0.md) definition files. For more information, check out the [swagger-spec repository](https://github.com/swagger-api/swagger-spec).**
 
@@ -416,17 +416,75 @@ The final step is to configure Swagger. This allows e.g to define resources to s
 
 The following properties are supported, and can be represented/provided in different ways, as detailed below.
 
-Property | Data type | Equivalent init param | Description 
---- | --- | --- | --- 
-`resourcePackages` | Set / Comma separated string | `openApi.configuration.resourcePackages` | set of resources packages  to be scanned for resources; alternatively in a jersey environment, init param `jersey.config.server.provider.packages` is also recognized
-`resourceClasses` | Set / Comma separated string | `openApi.configuration.resourceClasses` | set of resources classes to be resolved; alternatively in a jersey environment, init param `jersey.config.server.provider.classnames` is also recognized
-`openAPI` | Open API | | Open API instance (e.g in json, yaml or java format) that will be merged with the resolved spec. Typically used to add Info section, or any other meta data.
-`prettyPrint` | true/false | `openApi.configuration.prettyPrint` | turns pretty printed spec on / off
-`ignoredRoutes` | Set / Comma separated string | | set of routes which will be ignored while resolving 
-`cacheTTL` | Long | `openApi.configuration.cacheTTL` | resolved spec cache Time to live in milliseconds, default to `-1` which means forever, set to 0 to disable cache 
-`filterClass` | String | `openApi.configuration.filterClass` | custom implementation of `io.swagger.core.filter.SpecFilter`, invoked after resolving the spec to filter out or modify parts of the spec. 
-`readerClass` | String | `openApi.configuration.readerClass` | custom implementation of `io.swagger.oas.integration.api.OpenApiReader`
-`scannerClass` | String | `openApi.configuration.scannerClass` | custom implementation of `io.swagger.oas.integration.api.OpenApiScanner`
+Property | Data type | Equivalent init param
+--- | --- | ---
+`resourcePackages` | Set / Comma separated string | `openApi.configuration.resourcePackages`
+
+set of resources packages  to be scanned for resources; alternatively in a jersey environment, init param `jersey.config.server.provider.packages` is also recognized
+
+---
+
+Property | Data type | Equivalent init param
+--- | --- | ---
+`resourceClasses` | Set / Comma separated string | `openApi.configuration.resourceClasses`
+
+set of resources classes to be resolved; alternatively in a jersey environment, init param `jersey.config.server.provider.classnames` is also recognized
+
+---
+
+Property | Data type | Equivalent init param
+--- | --- | ---
+`openAPI` | Open API |
+
+Open API instance (e.g in json, yaml or java format) that will be merged with the resolved spec. Typically used to add Info section, or any other meta data.
+
+---
+
+Property | Data type | Equivalent init param
+--- | --- | ---
+`prettyPrint` | true/false | `openApi.configuration.prettyPrint`
+
+turns pretty printed spec on / off
+
+---
+
+Property | Data type | Equivalent init param
+--- | --- | ---
+`ignoredRoutes` | Set / Comma separated string |
+
+set of routes which will be ignored while resolving 
+
+---
+
+Property | Data type | Equivalent init param
+--- | --- | ---
+`cacheTTL` | Long | `openApi.configuration.cacheTTL`
+
+resolved spec cache Time to live in milliseconds, default to `-1` which means forever, set to 0 to disable cache 
+
+---
+
+Property | Data type | Equivalent init param
+--- | --- | ---
+`filterClass` | String | `openApi.configuration.filterClass`
+
+custom implementation of `io.swagger.core.filter.SpecFilter`, invoked after resolving the spec to filter out or modify parts of the spec. 
+
+---
+
+Property | Data type | Equivalent init param
+--- | --- | ---
+`readerClass` | String | `openApi.configuration.readerClass`
+
+custom implementation of `io.swagger.oas.integration.api.OpenApiReader`
+
+---
+
+Property | Data type | Equivalent init param
+--- | --- | ---
+`scannerClass` | String | `openApi.configuration.scannerClass`
+
+custom implementation of `io.swagger.oas.integration.api.OpenApiScanner`
 
 ### Configuration file example
 
