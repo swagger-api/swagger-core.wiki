@@ -2,7 +2,7 @@
 
 In order to generate the OpenAPI documentation, our -core offers a set of annotations to declare and manipulate the output. The core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md). A user is not required to be familiar with the full aspects of the OpenAPI Specification in order to use it, but as a reference it may answer a few questions regarding the generated output.  
 
-The Annotations reader only reads methods considering 3 aspects, 1. having a @Path in the method or class, 2. Having an @Operation Annotation in the method, 3. the method needs a HTTP Method, e.g. @GET, @POST, @PUT.
+The Annotations reader only reads methods considering 3 aspects, 1. having a ``@Path`` in the method or class, 2. Having an ``@Operation`` Annotation in the method, 3. the method needs a HTTP Method, e.g. ``@GET``, ``@POST``, ``@PUT``.
 
 This page introduces the annotations provided by swagger-core. They are grouped into three - the annotation to declare the resource, the set of annotations to declare an operation, and the set of annotations that declare API models.
 
@@ -119,7 +119,7 @@ The output would be:
 
 Describes a single request body.
 
-If there's a Parameter with no JAX-RS annotation (@QueryParam, @HeaderParam, @BeanParam),it automatically adds the parameter as a request body.This happens only when the http method is associated with the @PUT or @POST verb.
+If there's a Parameter with no JAX-RS annotation (``@QueryParam``, ``@HeaderParam``, ``@BeanParam``),it automatically adds the parameter as a request body.This happens only when the http method is associated with the ``@PUT`` or ``@POST`` verb.
 
 If there's more than one parameter without annotations, like the case mentioned above, it only takes the first one as a RequestBody, the others are just excluded from RequestBody or Parameters.
 
@@ -139,7 +139,7 @@ The output would be:
           required: true
 ```
 
-We can add more information about the request body with the @RequestBody annotation like this example:
+We can add more information about the request body with the ``@RequestBody`` annotation like this example:
 
 ```java
 @POST
@@ -181,7 +181,8 @@ The output would be:
           description: no description
 ```
 
-The @RequestBody might be affected by the @Consumes annotation, for every type described in this annotation there will be a mediaType associated in the RequestBody content.
+The ``@RequestBody`` might be affected by the ``@Consumes`` annotation, for every type described in this annotation there will be a mediaType associated in the RequestBody content.
+
 ```java
 @POST
        @Path("/pet")
@@ -217,7 +218,7 @@ post:
 
 It's a common practice to return errors (or other success messages) using HTTP status codes. While the general return type of an operation is defined in the [@Operation](#operation), the rest of the return codes should be described using these annotations.
 
-The `@ApiResponse` describes a concrete possible response. It cannot be used directly on the method or class/interface and needs to be included in the array value of responses inside the @Operation Annotation (whether there's one response or more).
+The ``@ApiResponse`` describes a concrete possible response. It cannot be used directly on the method or class/interface and needs to be included in the array value of responses inside the ``@Operation`` Annotation (whether there's one response or more).
 
 If the response is accompanied with a body, the body model can be described as well (one model per response).
 
@@ -235,7 +236,7 @@ If the response is accompanied with a body, the body model can be described as w
   public Response findPetsByStatus(...){ ... }
 ```
 
-If there's no @ApiResponse in the @Operation annotation, there will be a default response with the return Type of the method.
+If there's no ``@ApiResponse`` in the ``@Operation`` annotation, there will be a default response with the return Type of the method.
 
 ```java
 @GET
@@ -259,7 +260,7 @@ responses:
 
 In swagger-core 1.5.X, you can also add description of response headers as seen in the example above.
 
-The @Produces annotation can affect the contents of this annotation, for each response type of the @Produces it will be a content type defined:
+The ``@Produces`` annotation can affect the contents of this annotation, for each response type of the ``@Produces`` it will be a content type defined:
 
 ```java
 @Produces({"application/json", "application/xml"})
@@ -379,9 +380,9 @@ callbacks:
 
 ### [@Parameter](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Parameter.html)
 
-In the previous version of the Annotations we could see two scenarios and two group of Parameters related with Annotations as well, the first one was the @ApiParam, the other was the @ApiImplicitParam.
+In the previous version of the Annotations we could see two scenarios and two group of Parameters related with Annotations as well, the first one was the ``@ApiParam``, the other was the ``@ApiImplicitParam``.
 
-You can declare inside the methods with the @Parameter annotations, it extracts implicitly from the JAX-RS annotations (`@PathParam`, `@QueryParam`, `@HeaderParam`, `@FormParam` and in JAX-RS 2, `@BeanParam`). While swagger-core scans these annotations by default, the `@Parameter` can be used to add more details on the parameters or change the values as they are read from the code.
+You can declare inside the methods with the ``@Parameter`` annotations, it extracts implicitly from the JAX-RS annotations (`@PathParam`, `@QueryParam`, `@HeaderParam`, `@FormParam` and in JAX-RS 2, `@BeanParam`). While swagger-core scans these annotations by default, the `@Parameter` can be used to add more details on the parameters or change the values as they are read from the code.
 
 In the OpenAPI Specification, this translates to the [Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#parameterObject).
 
@@ -393,7 +394,7 @@ public Response getPetById(
            @PathParam("petId") Long petId) { ... }
 ```
 
-Here we have two parameters. The first, `username` which is a part of the path. The second is the body, in this case a User object. Note that both parameters have the `required` property set to `true`. For the @PathParam, this is redundant as it is mandatory by default and cannot be overridden.
+Here we have two parameters. The first, `username` which is a part of the path. The second is the body, in this case a User object. Note that both parameters have the `required` property set to `true`. For the ``@PathParam``, this is redundant as it is mandatory by default and cannot be overridden.
 
 The output would be:
 
@@ -515,12 +516,12 @@ responses:
 
 ### [@Schema](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Schema.html)
 
-Swagger-core builds the model definitions based on the references to them throughout the API introspection. The `@Schema` allows you to manipulate the meta data of a model from a simple description or name change to a definition of polymorphism.
-The Schema Object allows the definition of input and output data types. These types can be objects, but also primitives and arrays. This object is an extended subset of the JSON Schema Specification.
+Swagger-core builds the model definitions based on the references to them throughout the API introspection. The ``@Schema`` allows you to manipulate the meta data of a model from a simple description or name change to a definition of polymorphism.
+The ``Schema`` Object allows the definition of input and output data types. These types can be objects, but also primitives and arrays. This object is an extended subset of the JSON Schema Specification.
 
 This translates to the [Schema Object](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#schema) in the OpenAPI Specification.
 
-At its basic functionality, you an use `@Schema` to change the name of the model and add a description to it, it can be builded in two ways, the manual one:
+At its basic functionality, you an use ``@Schema`` to change the name of the model and add a description to it, it can be builded in two ways, the manual one:
 
 ```java
 public SimpleResponse getSimpleResponseWithParameters(
@@ -529,12 +530,13 @@ public SimpleResponse getSimpleResponseWithParameters(
                        required = true,
                        format = "uuid",
                @QueryParam("id") String id,
-               @HeaderParam("x-authorized-by") String[] auth) {
-           return null;
+               @HeaderParam("x-authorized-by")) String[] auth) {
+           ...
        }
 ```
 
 The output would be something like that:
+
 ```js
 parameters:
      - name: id
@@ -545,7 +547,8 @@ parameters:
          format: uuid
 ```
 
-And the extracted one with the ModelConverters, it generates a simple reference to the schemas added to the components of the OpenAPI:
+And the extracted one with the ``ModelConverters``, it generates a simple reference to the schemas added to the components of the ``OpenAPI``:
+
 ```java
 @ApiResponse(description = "Pets matching criteria",
                            content = @Content(schema = @Schema(implementation = Pet.class))
@@ -577,14 +580,13 @@ The @Info annotation adds general metadata properties for a Swagger definition -
           license = @License(name = "Apache 2.0", url = "http://foo.bar"),
           contact = @Contact(url = "http://gigantic-server.com", name = "Fred", email = "Fred@gigagantic-server.com")
   )
-...
 ```
 
 See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Info.html) for a complete list of supported properties.
 
 ### [@Contact](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Contact.html)
 
-The @Contact annotation adds contact properties to the @Info section of a Swagger definition - corresponding to the [Contact](http://swagger.io/specification#contactObject) object in the specification. As in the example above:
+The ``@Contact`` annotation adds contact properties to the ``@Info`` section of an OpenAPI definition - corresponding to the [Contact](http://swagger.io/specification#contactObject) object in the specification. As in the example above:
 
 ```java
 @Info(
@@ -594,14 +596,13 @@ The @Contact annotation adds contact properties to the @Info section of a Swagge
           license = @License(name = "Apache 2.0", url = "http://foo.bar"),
           contact = @Contact(url = "http://gigantic-server.com", name = "Fred", email = "Fred@gigagantic-server.com")
   )
-...
 ```
 
 See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Contact.html) for a list of supported properties.
 
 ### [@License](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/License.html)
 
-The @License annotation adds license properties to the @Info section of a Swagger definition - corresponding to the [License](http://swagger.io/specification#licenseObject) object in the specification. As in the example above:
+The ``@License`` annotation adds license properties to the ``@Info`` section of an OpenAPI definition - corresponding to the [License](http://swagger.io/specification#licenseObject) object in the specification. As in the example above:
 
 ```java
 @Info(
@@ -611,14 +612,13 @@ The @License annotation adds license properties to the @Info section of a Swagge
           license = @License(name = "Apache 2.0", url = "http://foo.bar"),
           contact = @Contact(url = "http://gigantic-server.com", name = "Fred", email = "Fred@gigagantic-server.com")
   )
-...
 ```
 
 See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/License.html) for a list of supported properties.
 
 ### [@Extension](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Extension.html)
 
-The extension annotation allows for adding of [extension properties](http://swagger.io/specification#vendorExtensions) to a Swagger definition. It is currently supported within the  @Operation, @Info and @Tag annotations. There are two ways to use it:
+The extension annotation allows for adding of [extension properties](http://swagger.io/specification#vendorExtensions) to an OpenAPI definition. It is currently supported within the ``@Operation``, ``@Info`` and ``@Tag`` annotations. There are two ways to use it:
 
 ```java
 ...
@@ -640,7 +640,7 @@ which will result in the following json:
 ...
 ```
 
-The property name will automatically be prefixed with "x-" if it isn't done so explicitly in the annotation.
+The property name will automatically be prefixed with "x-" if it is not done so explicitly in the annotation.
 
 Alternatively you can name the extension:
 
@@ -676,7 +676,7 @@ An individual property within an extension - see previous [@Extension](#extensio
 
 ###  [@SecurityScheme](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/SecurityScheme.html)
 
-Defines a security scheme that can be used by the operations. Supported schemes are HTTP authentication, an API key (either as a header or as a query parameter), OAuth2's common flows (implicit, password, application and access code) as defined in RFC6749, and OpenID Connect Discovery.
+Defines a security scheme that can be used by the operations. Supported schemes are HTTP authentication, an API key (either as a header or as a query parameter), OAuth2s common flows (implicit, password, application and access code) as defined in RFC6749, and OpenID Connect Discovery.
 
 ```java
 @SecurityScheme(name = "myOauth2Security",
