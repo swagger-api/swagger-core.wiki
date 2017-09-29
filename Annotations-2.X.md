@@ -716,7 +716,7 @@ See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.0-RC2/apidocs/index.h
 
 ### [@Extension](http://docs.swagger.io/swagger-core/v2.0.0-RC2/apidocs/index.html?io/swagger/oas/annotations/extensions/Extension.html)
 
-The extension annotation allows adding  [vendor extensions](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#vendorExtensions) to an OpenAPI definition. 
+The extension annotation allows adding  [vendor extensions](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#specificationExtensions) to an OpenAPI definition. 
 Not supported in version 2.0.0-rc2, support is planned for next RC.
 
 ### [@ExtensionProperty](http://docs.swagger.io/swagger-core/v2.0.0-RC2/apidocs/index.html?io/swagger/oas/annotations/extensions/ExtensionProperty.html)
