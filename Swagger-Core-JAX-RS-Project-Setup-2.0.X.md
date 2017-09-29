@@ -38,7 +38,7 @@ Use the following maven dependency:
 
 Swagger-core exposes a JAX-RS resource and (alternatively) a Servlet to generate and serve the Swagger API documentation. In this section we'll explore the various methods of hooking these components with your application to start serving your documentation.
 
-A successful hook-up will give you access to Swagger's `/openApi.json` or `/openApi.json` (and/or alternate endpoints depending on configuration). It does not mean the Swagger definition will be populated, and you may need to follow the Swagger Configuration step as well.
+A successful hook-up will give you access to Swagger's `/openapi.json` or `/openapi.json` (and/or alternate endpoints depending on configuration). It does not mean the Swagger definition will be populated, and you may need to follow the Swagger Configuration step as well.
 
 In order to integrate swagger-core with your application, follow the instructions provided based on the way you configured Jersey in your application. Only one of these methods should apply for your application. 
 
