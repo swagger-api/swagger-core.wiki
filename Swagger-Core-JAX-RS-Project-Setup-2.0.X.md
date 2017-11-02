@@ -2,6 +2,9 @@
 
 **NOTE: swagger-core 2.0.X produces [OpenApi 3.0](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.0.md) definition files. For more information, check out the [swagger-spec repository](https://github.com/swagger-api/swagger-spec).**
 
+**NOTE: this page refers to `swagger-core 2.0.0-rc2` release candidate; there are non trivial changes in [`2.0`](https://github.com/swagger-api/swagger-core/tree/2.0) branch, wiki will be updated accordingly at next release/rc.**
+
+
 In order to integrate the Swagger documentation in your application, you'd need to follow these three set up steps:
 
 1. [Adding Swagger's dependencies to your project.](#adding-swaggers-dependencies-to-your-project)
