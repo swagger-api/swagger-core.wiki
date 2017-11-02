@@ -1,5 +1,7 @@
 # Open API Specification Annotations
 
+**NOTE: this page refers to `swagger-core 2.0.0-rc2` release candidate; there are non trivial changes in [`2.0`](https://github.com/swagger-api/swagger-core/tree/2.0) branch, wiki will be updated accordingly at next release/rc.**
+
 In order to generate the OpenAPI documentation, swagger-core offers a set of annotations to declare and manipulate the output. The core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md). A user is not required to be familiar with the full aspects of the OpenAPI Specification in order to use it, but as a reference it may answer a few questions regarding the generated output.  
 
 This page introduces the annotations provided by swagger-core. They are grouped into four sections: 
