@@ -650,7 +650,7 @@ The output would be:
 And/Or a schema property:
 
 ```java
- @ApiModelProperty(description = "pet status in the store", allowableValues =  {"available","pending","sold"})
+ @Schema(description = "pet status in the store", allowableValues =  {"available","pending","sold"})
   public String getStatus() {
     return status;
   }
