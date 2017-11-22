@@ -1,6 +1,13 @@
-###### Integration 2.0.X
+###### Integration 2.X
 * [[JAX-RS Setup|Swagger-Core-JAX-RS-Project-Setup-2.0.X]]
 * [[Annotations|Annotations 2.X]]
+  * [Quick Annotation Overview](Annotations-2.X#quick-annotation-overview)
+  * [OpenAPI](Annotations-2.X#openapi-annotations)
+  * [Operation](Annotations-2.X#operation-annotations)
+  * [Media](Annotations-2.X#media-annotations)
+  * [Security](Annotations-2.X#security-annotations)
+  * [Extensions](Annotations-2.X#extensions-annotations)
+  * [Other](Annotations-2.X#other-annotations)
 
 ###### Integration 1.5.X
 * [[JAX-RS Setup|Swagger-Core-JAX-RS-Project-Setup-1.5.X]]

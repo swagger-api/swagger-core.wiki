@@ -11,9 +11,13 @@ In order to integrate the Swagger documentation in your application, you'd need 
 2. [Hook Swagger into your JAX-RS application configuration.](#hooking-up-swagger-core-in-your-application)
 3. [Configure Swagger.](#configure-swagger)
 
-Once you finish the set up process, you can continue on to adding the [[annotations|Annotations-2.0.X]] to your code.
+Once you finish the set up process, you can continue on to adding the [[annotations|Annotations-2.X]] to your code.
 
-You can check out the [sample application](https://github.com/swagger-api/swagger-samples/tree/2.0/java/java-jersey2) which is based on the package scanning configuration.
+You can also [further customise](#customising-the-swagger-definition) the Swagger Definition.
+
+You can check out the [sample application](https://github.com/swagger-api/swagger-samples/tree/2.0/java/java-jersey2-webxml-configfile) which is based on the package scanning configuration.
+
+[Additional samples](https://github.com/swagger-api/swagger-samples/tree/2.0/java/) cover differents scenarios, environments and config/init option.
 
 ---
 
@@ -584,3 +588,58 @@ public class Bootstrap extends HttpServlet {
 ## What's Next?
 
 Now that you have everything hooked up, don't forget to add some [Annotations](Annotations-2.X) to your resources, so that those are added to your API definition.
+
+**Note**: swagger-jaxrs2 reader engine includes by default also methods of scanned resources which are not annotated with @Operation, 
+ as long as a jax-rs @Path is defined at class and/or method level, together with the http method annotation (@GET, @POST, etc).
+ 
+This behaviour is controlled by configuration property `scanAllResources` which defaults to true. By setting this flag to 
+false only `Operation` annotated methods are considered.
+
+---
+
+## Customising the Swagger Definition
+
+* TODO filter
+* TODO config
+* TODO reader/resolver extension - provide own
+
+If you for any reason want to customise the generated OpenAPI definition beyond what is possible with the annotations, you can provide the Swagger engine with a ReaderListener that provides the corresponding callbacks:
+
+```java
+public interface ReaderListener {
+
+    /**
+     * Called before the OpenAPI definition gets populated from scanned classes. Use this method to
+     * pre-process the OpenAPI definition before it gets populated.
+     *
+     * @param reader the reader used to read annotations and build the OpenAPI definition
+     * @param openAPI the initial OpenAPI definition
+     */
+
+    void beforeScan(Reader reader, OpenAPI openAPI);
+
+    /**
+     * Called after a OpenAPI definition has been populated from scanned classes. Use this method to
+     * post-process OpenAPI definitions.
+     *
+     * @param reader the reader used to read annotations and build the OpenAPI definition
+     * @param openAPI the configured OpenAPI definition
+     */
+
+    void afterScan(Reader reader, OpenAPI openAPI);
+}
+```
+
+Any class found during resource scanning with this annotation will be instantiated and invoked correspondingly. For example the following class:
+
+```java
+public class BasePathModifier implements ReaderListener {
+    void beforeScan(Reader reader, Swagger openAPI){}
+
+    void afterScan(Reader reader, Swagger openAPI){
+        openAPI.getInfo().setTitle(System.getProperty( "swagger.title", openAPI.getInfo().getTitle() ));
+    }
+}
+```
+
+Would allow you to override the title from a system-property.
