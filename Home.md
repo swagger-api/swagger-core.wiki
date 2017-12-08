@@ -1,7 +1,7 @@
-For complete information about Swagger™, make sure you check the [Swagger Specification](https://github.com/swagger-api/swagger-spec) project. It contains general information and the actual Swagger specification.
+For complete information about Swagger™, make sure you check the [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification) project. It contains general information and the actual OpenAPI Specification.
 
 ### How to contribute
-Community contributions have made Swagger a better specification and framework.  If you are interested in contributing, please follow these simple guidelines.
+Community contributions have made OpenaAPI and Swagger a better specification and framework.  If you are interested in contributing, please follow these simple guidelines.
 
 1.  Use the [Google Group](https://groups.google.com/forum/#!forum/swagger-swaggersocket) for questions.  Issues should be opened if you find a problem in the product or have an enhancement request.
 

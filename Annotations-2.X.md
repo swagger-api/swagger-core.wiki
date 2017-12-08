@@ -1,7 +1,7 @@
 # Open API Specification Annotations
 
 In order to generate the OpenAPI documentation, swagger-core offers a set of annotations to declare and manipulate the output. 
-The core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md). 
+The core output is compliant with [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md). 
 A user is not required to be familiar with the full aspects of the OpenAPI Specification in order to use it, 
 but as a reference it may answer a few questions regarding the generated output.  
 
@@ -104,7 +104,7 @@ Name | Description
 
 The `@OpenAPIDefinition` annotation may be used at class level to populate the definition-level fields of the OpenAPI document, 
 as in the example below.
-It corresponds to the [OpenAPI](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#oasObject) object 
+It corresponds to the [OpenAPI](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#oasObject) object 
 in the specification, and allows to define info, tags, externalDocs, security requirements and servers. 
 
 See also related annotations sections below.
@@ -146,7 +146,7 @@ See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.0-RC3/apidocs/io/swag
 
 The `@Info` annotation may be used in [io.swagger.v3.oas.annotations.OpenAPIDefinition#info()](#operation) to populate 
 the Info section of the OpenAPI document, as in the example below.
-It corresponds to the [Info](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#infoObject) object 
+It corresponds to the [Info](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#infoObject) object 
 in the specification.
 
 ```java
@@ -164,7 +164,7 @@ See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.0-RC3/apidocs/io/swag
 
 ### [@Contact](http://docs.swagger.io/swagger-core/v2.0.0-RC3/apidocs/io/swagger/v3/oas/annotations/info/Contact.html)
 
-The ``@Contact`` annotation adds contact properties to the ``@Info`` section of an OpenAPI definition - corresponding to the [Contact](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#contactObject) object in the specification, as in the example below:
+The ``@Contact`` annotation adds contact properties to the ``@Info`` section of an OpenAPI definition - corresponding to the [Contact](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#contactObject) object in the specification, as in the example below:
 
 ```java
 @OpenAPIDefinition (info = 
@@ -182,7 +182,7 @@ See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.0-RC3/apidocs/io/swag
 
 ### [@License](http://docs.swagger.io/swagger-core/v2.0.0-RC3/apidocs/io/swagger/v3/oas/annotations/info/License.html)
 
-The ``@License`` annotation adds license properties to the ``@Info`` section of an OpenAPI definition - corresponding to the [License](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#licenseObject) object in the specification. As in the example above:
+The ``@License`` annotation adds license properties to the ``@Info`` section of an OpenAPI definition - corresponding to the [License](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#licenseObject) object in the specification. As in the example above:
 
 ```java
 @OpenAPIDefinition (info = 
@@ -341,7 +341,7 @@ For method parameters bound to the request body, see [RequestBody](#requestbody)
 The `@Parameter` can be used in place of or together with the JAX-RS parameter annotations (`@PathParam`, `@QueryParam`, `@HeaderParam`, `@FormParam` and `@BeanParam`). 
 While swagger-core / swagger-jaxrs2 scan these annotations by default, the `@Parameter`  allows to define more details for the parameter.
 
-In the OpenAPI Specification, this translates to the [Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#parameterObject).
+In the OpenAPI Specification, this translates to the [Parameter Object](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#parameterObject).
 
 An example of usage together with JAX-RS parameter annotation:
 
@@ -456,7 +456,7 @@ In the sample below we can see an Operation definition with several parameters.
 ```
 
 ```yaml
-openapi: 3.0.0
+openapi: 3.0.1
 tags:
 - name: Example Tag
   description: Example Tag
@@ -565,7 +565,7 @@ and usage examples in [tests](https://github.com/swagger-api/swagger-core/tree/v
 ### [@RequestBody](http://docs.swagger.io/swagger-core/v2.0.0-RC3/apidocs/io/swagger/v3/oas/annotations/parameters/RequestBody.html)
 
 The annotation may be used on a method parameter to define it as the Request Body of the operation, and/or to define 
-additional properties for such request body. It maps to [OpenAPI spec RequestBody](https://github.com/OAI/OpenAPI-Specification/blob/OpenAPI.next/versions/3.0.0.md#requestBodyObject)
+additional properties for such request body. It maps to [OpenAPI spec RequestBody](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#requestBodyObject)
 
 Also without a `@RequestBody` annotated parameter, if a parameter is annotated with `@Parameter` with no `in` field specified and no JAX-RS annotation (``@QueryParam``, ``@HeaderParam``, ``@BeanParam``), the parameter is resolved as a request body.This happens only when the http method is associated with the ``@PUT`` or ``@POST`` verb. In case of multiple such parameters, only the first is considered.
 
@@ -665,7 +665,7 @@ and usage examples in specific [test class](https://github.com/swagger-api/swagg
 ### [@ApiResponse](http://docs.swagger.io/swagger-core/v2.0.0-RC3/apidocs/io/swagger/v3/oas/annotations/responses/ApiResponse.html)
 
 The annotation may be used at method level or as field of [@Operation](#operation) to define one or more responses of the Operation.
-It maps to [OpenAPI spec ApiResponse](https://github.com/OAI/OpenAPI-Specification/blob/OpenAPI.next/versions/3.0.0.md#responseObject)
+It maps to [OpenAPI spec ApiResponse](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#responseObject)
 
 swagger-jaxrs2 reader engine considers this annotation along with method return type and context as input to resolve the OpenAPI Operation responses, 
 along with the response body content/schema if applicable.
@@ -876,7 +876,7 @@ single operation (when applied at method level) or for all operations of a class
 When applied at method or class level, if only a name is provided, the tag will be added to operation only; if additional 
 fields are also defined, like description or externalDocs, the Tag will also be added to `openAPI.tags` field.
 
-It maps to [OpenAPI spec Tag](https://github.com/OAI/OpenAPI-Specification/blob/OpenAPI.next/versions/3.0.0.md#tagObject)
+It maps to [OpenAPI spec Tag](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#tagObject)
 
 A full example:
 
@@ -909,7 +909,7 @@ Resolves into:
 
 ```yaml
 
-openapi: 3.0.0
+openapi: 3.0.1
 tags:
 - name: Definition First Tag
 - name: Definition Second Tag full
@@ -955,7 +955,7 @@ It can also be used in [@OpenAPIDefinition#tags()](#openapidefinition) to define
 ```
 
 ```yaml
-openapi: 3.0.0
+openapi: 3.0.1
 tags:
 - name: Tag 1
   description: desc 1
@@ -978,7 +978,7 @@ and usage examples in specific [test class](https://github.com/swagger-api/swagg
 The annotation may be applied at class or method level, or in [@Operation#servers()](#operation) to define servers for the 
 single operation (when applied at method level) or for all operations of a class (when applied at class level).
 
-It maps to [OpenAPI spec Server](https://github.com/OAI/OpenAPI-Specification/blob/OpenAPI.next/versions/3.0.0.md#serverObject)
+It maps to [OpenAPI spec Server](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#serverObject)
 
 A full example:
 
@@ -1042,7 +1042,7 @@ Resolves into:
 
 ```yaml
 
-openapi: 3.0.0
+openapi: 3.0.1
 servers:
 - url: http://definition1
   description: definition server 1
@@ -1135,7 +1135,7 @@ It can also be used in [@OpenAPIDefinition#servers()](#openapidefinition) to def
 ```
 
 ```yaml
-openapi: 3.0.0
+openapi: 3.0.1
 servers:
 - url: http://foo
   description: server 1
@@ -1166,7 +1166,7 @@ and usage examples in specific [test class](https://github.com/swagger-api/swagg
 
 The annotation may be used at method level to add one ore more callbacks to the operation definition.
 
-It maps to [OpenAPI spec Callback](https://github.com/OAI/OpenAPI-Specification/blob/OpenAPI.next/versions/3.0.0.md#callbackObject)
+It maps to [OpenAPI spec Callback](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#callbackObject)
 
 A usage example:
 
@@ -1262,7 +1262,7 @@ and [test class](https://github.com/swagger-api/swagger-core/blob/v2.0.0-rc3/mod
 
 The annotation may be applied in [@ApiResponse#links()](#apiresponse) to add OpenAPI links to a response.
 
-Please see [OpenAPI spec Link](https://github.com/OAI/OpenAPI-Specification/blob/OpenAPI.next/versions/3.0.0.md#linkObject) for futher details.
+Please see [OpenAPI spec Link](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#linkObject) for futher details.
 
 A usage example:
 
@@ -1370,7 +1370,7 @@ the element type.
 
 The annotation [@ArraySchema](#arrayschema) shall be used for array elements; `ArraySchema` and `Schema` cannot coexist.
 
-See also [OpenAPI spec Schema](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#schema) in the OpenAPI Specification.
+See also [OpenAPI spec Schema](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#schema) in the OpenAPI Specification.
 
 
 
@@ -1430,7 +1430,7 @@ the element type.
 
 The annotation [@Schema](#arrayschema) shall be used for non array elements; `ArraySchema` and `Schema` cannot coexist.
 
-See also [OpenAPI spec Schema](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#schema) in the OpenAPI Specification.
+See also [OpenAPI spec Schema](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#schema) in the OpenAPI Specification.
 
 An example applied to a response:
 
@@ -1467,7 +1467,7 @@ with output:
 
 ```yaml
 
-openapi: 3.0.0
+openapi: 3.0.1
 paths:
   /user:
     get:
@@ -1513,7 +1513,7 @@ of `Parameter Object`, `Request Body Object` and `Response Object`.
 If `@Content#schema` is defined, swagger-jaxrs2 reader engine will consider it along with JAX-RS annotations, element type 
 and context as input to resolve the annotated element into an OpenAPI schema definition for such element.
 
-See also [OpenAPI spec Media Type](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#mediaTypeObject) in the OpenAPI Specification.
+See also [OpenAPI spec Media Type](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#mediaTypeObject) in the OpenAPI Specification.
 
 ```java
 @ApiResponse(
@@ -1548,7 +1548,7 @@ responses:
 
 The annotation may be used at class level (also on multiple classes) to add securitySchemes to spec components section.
 
-See also [OpenAPI spec Security Scheme](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#securitySchemeObject) in the OpenAPI Specification.
+See also [OpenAPI spec Security Scheme](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#securitySchemeObject) in the OpenAPI Specification.
 
 
 An example:
@@ -1596,7 +1596,7 @@ for the single operation (when applied at method level) or for all operations of
 
 It can also be used in [@OpenAPIDefinition#security()](#openapidefinition) to define spec level security.
  
-See also [OpenAPI spec Security Requirement](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#securityRequirementObject) in the OpenAPI Specification.
+See also [OpenAPI spec Security Requirement](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#securityRequirementObject) in the OpenAPI Specification.
 
 
 An example:
@@ -1623,7 +1623,7 @@ The output would be:
 
 ```yaml
 
-openapi: 3.0.0
+openapi: 3.0.1
 paths:
   /:
     get:
@@ -1677,7 +1677,7 @@ components:
 
 ### [@Extension](http://docs.swagger.io/swagger-core/v2.0.0-RC3/apidocs/io/swagger/v3/oas/annotations/extensions/Extension.html)
 
-The extension annotation allows adding  [vendor extensions](https://github.com/OAI/OpenAPI-Specification/blob/3.0.0/versions/3.0.0.md#specificationExtensions) to an OpenAPI definition. 
+The extension annotation allows adding  [vendor extensions](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#specificationExtensions) to an OpenAPI definition. 
 Not supported in version 2.0.0-rc3, support is planned for next RC.
 
 ### [@ExtensionProperty](http://docs.swagger.io/swagger-core/v2.0.0-RC3/apidocs/io/swagger/v3/oas/annotations/extensions/ExtensionProperty.html)
@@ -1733,7 +1733,7 @@ The output would be:
 
 ```yaml
 
-openapi: 3.0.0
+openapi: 3.0.1
 paths:
   /user/2:
     post:
@@ -1810,7 +1810,7 @@ The output would be:
 
 ```yaml
 
-openapi: 3.0.0
+openapi: 3.0.1
 paths:
   /user/2:
     post:
