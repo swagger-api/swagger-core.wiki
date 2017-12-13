@@ -219,6 +219,7 @@ in this case method level annotations take precedence over `Operation` annotatio
 * externalDocs: `@ExternalDocumentation`
 * parameters: `@Parameter`
 * responses: `@ApiResponse`
+* requestBody: `@RequestBody`
 * security: `@SecurityRequirement`
 * servers: `@Server`
 * extensions: `@Extension`
@@ -567,7 +568,9 @@ and usage examples in [tests](https://github.com/swagger-api/swagger-core/tree/v
 The annotation may be used on a method parameter to define it as the Request Body of the operation, and/or to define 
 additional properties for such request body. It maps to [OpenAPI spec RequestBody](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#requestBodyObject)
 
-Also without a `@RequestBody` annotated parameter, if a parameter is annotated with `@Parameter` with no `in` field specified and no JAX-RS annotation (``@QueryParam``, ``@HeaderParam``, ``@BeanParam``), the parameter is resolved as a request body.This happens only when the http method is associated with the ``@PUT`` or ``@POST`` verb. In case of multiple such parameters, only the first is considered.
+It can also be used at method level or as field of [Operation#requestBody](#operation), in which case it will not be bound to the specific parameter.
+
+Also without a `@RequestBody` annotated parameter and with no `@RequestBody` annotation at method level or as field of [Operation#requestBody](#operation), if a parameter is annotated with `@Parameter` with no `in` field specified and no JAX-RS annotation (``@QueryParam``, ``@HeaderParam``, ``@BeanParam``), the parameter is resolved as a request body.This happens only when the http method is associated with the ``@PUT`` or ``@POST`` verb. In case of multiple such parameters, only the first is considered.
 
 ```java
 public Response addPet(
