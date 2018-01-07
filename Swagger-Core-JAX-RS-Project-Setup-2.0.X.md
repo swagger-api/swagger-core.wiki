@@ -475,7 +475,7 @@ Property | Data type | Equivalent init param
 --- | --- | ---
 `filterClass` | String | `openApi.configuration.filterClass`
 
-custom implementation of `io.swagger.core.filter.SpecFilter`, invoked after resolving the spec to filter out or modify parts of the spec. 
+custom implementation of `io.swagger.core.filter.OpenAPISpecFilter`, invoked after resolving the spec to filter out or modify parts of the spec. 
 
 ---
 
