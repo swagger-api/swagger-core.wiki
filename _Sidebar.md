@@ -1,14 +1,34 @@
-###### Integration 2.X
-* [[JAX-RS Setup|Swagger-Core-JAX-RS-Project-Setup-2.0.X]]
-* [[Annotations|Annotations 2.X]]
-  * [Quick Annotation Overview](Annotations-2.X#quick-annotation-overview)
-  * [OpenAPI](Annotations-2.X#openapi-annotations)
-  * [Operation](Annotations-2.X#operation-annotations)
-  * [Media](Annotations-2.X#media-annotations)
-  * [Security](Annotations-2.X#security-annotations)
-  * [Extensions](Annotations-2.X#extensions-annotations)
-  * [Other](Annotations-2.X#other-annotations)
-
+###### Swagger 2.X
+* [[Getting started|Swagger-2.X---Getting-started]]
+  * [What is it about?](Swagger-2.X---Getting-started#what-is-it-about)
+  * [Where to start](Swagger-2.X---Getting-started#where-to-start)
+  * [Quick start](Swagger-2.X---Getting-started#quick-start)
+  * [Your own configuration](Swagger-2.X---Getting-started#your-own-configuration)
+  * [Full control of your API definition](Swagger-2.X---Getting-started#full-control-of-your-api-definition)
+  * [Visualize and interact](Swagger-2.X---Getting-started#visualize-and-interact)
+* [[Integration and Configuration|Swagger-2.X---Integration-and-Configuration]]
+  * [Dependencies](Swagger-2.X---Integration-and-Configuration#dependencies)
+  * [Exposing OpenAPI definition](Swagger-2.X---Integration-and-Configuration#exposing-openapi-definition)
+  * [Configuration](Swagger-2.X---Integration-and-Configuration#configuration)
+  * [Configuration properties](Swagger-2.X---Integration-and-Configuration#configuration-properties)
+  * [Resolve the OpenAPI Definition](Swagger-2.X---Integration-and-Configuration#resolve-the-openapi-definition)
+  * [Resource scanning](Swagger-2.X---Integration-and-Configuration#resource-scanning)
+  * [Scenarios examples](Swagger-2.X---Integration-and-Configuration#scenarios-examples)
+* [[Annotations|Swagger-2.X---Annotations]]
+  * [Quick Annotation Overview](Swagger-2.X---Annotations#quick-annotation-overview)
+  * [OpenAPI](Swagger-2.X---Annotations#openapi-annotations)
+  * [Operation](Swagger-2.X---Annotations#operation-annotations)
+  * [Media](Swagger-2.X---Annotations#media-annotations)
+  * [Security](Swagger-2.X---Annotations#security-annotations)
+  * [Extensions](Swagger-2.X---Annotations#extensions-annotations)
+  * [Other](Swagger-2.X---Annotations#other-annotations)
+* [[Extending swagger|Swagger-2.X---Extensions]]
+  * [Reader listeners](Swagger-2.X---Extensions#reader-listeners)
+  * [Filters](Swagger-2.X---Extensions#filters)
+  * [Configure a custom scanner](Swagger-2.X---Extensions#configure-a-custom-scanner)
+  * [Extending Reader](Swagger-2.X---Extensions#extending-reader)
+  * [Extending core Resolver](Swagger-2.X---Extensions#extending-core-resolver)
+* [[Not using Maven|Swagger-2.X---Not-using-Maven]]
 ###### Integration 1.5.X
 * [[JAX-RS Setup|Swagger-Core-JAX-RS-Project-Setup-1.5.X]]
   * [[Jersey 1.X|Swagger-Core-Jersey-1.X-Project-Setup-1.5]]

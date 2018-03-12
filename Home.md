@@ -1,5 +1,7 @@
 For complete information about Swagger™, make sure you check the [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification) project. It contains general information and the actual OpenAPI Specification.
 
+###
+
 ### How to contribute
 Community contributions have made OpenaAPI and Swagger a better specification and framework.  If you are interested in contributing, please follow these simple guidelines.
 
