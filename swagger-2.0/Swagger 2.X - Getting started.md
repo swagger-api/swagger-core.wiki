@@ -1,4 +1,4 @@
-**NOTE: Swagger Core 2.X supports [OpenApi 3.0](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md) definition files. For more information, check out the [swagger-spec repository](https://github.com/swagger-api/swagger-spec).**
+**NOTE: Swagger Core 2.X produces [OpenApi 3.0](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md) definition files.**
 If you're looking for swagger 1.5.X and OpenApi 2.0, please refer to [1.5.X JAX-RS Setup](Swagger-Core-JAX-RS-Project-Setup-1.5.X) 
 
 ## What is it about?
@@ -224,7 +224,7 @@ Skip to [Integration and configuration](Swagger-2.X---Integration-and-configurat
 ## Your own configuration
 
 There are several ways to [provide configuration](Swagger-2.X---Integration-and-configuration#configuration); probably the easiest and least intrusive way is
-adding a yaml (or json) file named `openapi-configuration.yaml` to the classpath of your application (location and path are [flexible and configurable](Swagger-2.X---Integration-and-configuration#configuration)), e.g.
+adding a yaml (or json) file named `openapi.yaml` or `openapi-configuration.yaml` to the classpath of your application (location and path are [flexible and configurable](Swagger-2.X---Integration-and-configuration#configuration)), e.g.
 
 ```yaml
 resourcePackages:

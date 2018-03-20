@@ -1,4 +1,4 @@
-**NOTE: Swagger Core 2.X supports [OpenApi 3.0](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md) definition files. For more information, check out the [swagger-spec repository](https://github.com/swagger-api/swagger-spec).**
+**NOTE: Swagger Core 2.X produces [OpenApi 3.0](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md) definition files.**
 If you're looking for swagger 1.5.X and OpenApi 2.0, please refer to [1.5.X JAX-RS Setup](Swagger-Core-JAX-RS-Project-Setup-1.5.X) and
 [Annotations](Annotations 1.5.X).
 
@@ -1682,6 +1682,26 @@ See [test resource classes](https://github.com/swagger-api/swagger-core/blob/v2.
 ### [@ExtensionProperty](http://docs.swagger.io/swagger-core/v2.0.0/apidocs/io/swagger/v3/oas/annotations/extensions/ExtensionProperty.html)
 
 An individual property within an extension - see previous [@Extension](#extension) section for examples.
+
+Note that `@ExtensionProperty` boolean field `parseValue`, when set to `true`, allows to have the extension value parsed and serialized as JSON/YAML:
+
+```java
+@Operation(extensions = {
+    @Extension(properties = {
+            @ExtensionProperty(name = "codes", value = "[\"11\", \"12\"]", parseValue = true),
+            @ExtensionProperty(name = "name", value = "Josh")})
+})
+public Response getSummaryAndDescription() {...}
+```
+
+will be resolved into:
+
+```yaml
+x-name: "Josh"
+x-codes:
+- "11"
+- "12"
+```
 
 
 ----

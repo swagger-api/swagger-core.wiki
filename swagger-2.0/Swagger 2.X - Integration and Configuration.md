@@ -1,4 +1,4 @@
-**NOTE: Swagger Core 2.X supports [OpenApi 3.0](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md) definition files. For more information, check out the [swagger-spec repository](https://github.com/swagger-api/swagger-spec).**
+**NOTE: Swagger Core 2.X produces [OpenApi 3.0](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md) definition files.**
 If you're looking for swagger 1.5.X and OpenApi 2.0, please refer to [1.5.X JAX-RS Setup](Swagger-Core-JAX-RS-Project-Setup-1.5.X) 
 
 This page details integration and configuration of Swagger, please also check out [Quick start](Swagger-2.X---Getting-started#full-control-of-your-api-definition) and [annotations](Swagger-2.X---Annotations)
@@ -200,7 +200,7 @@ If you want to have the definition exposed independently of your APIs, you can u
       <param-value>io.swagger.sample.resource</param-value>
     </init-param>
 
-  <!-- alternatively include a file openapi-configuration.json or openapi-configuration.yaml in classpath -->
+  <!-- alternatively include a file openapi.json or openapi.yaml / openapi-configuration.json or openapi-configuration.yaml in classpath -->
 
   <!-- alternatively include a configuration file in the location specified below -->
   <!--
@@ -308,11 +308,19 @@ Please check out [below](#configuration-properties) for the complete set of avai
 
 #### Known locations
 
-Dropping a file named `openapi-configuration.yaml` or `openapi-configuration.json` to a classpath or filesystem location from a specific set
+Dropping a file named `openapi.yaml` or `openapi.json` or `openapi-configuration.yaml` or `openapi-configuration.json` to a classpath or filesystem location from a specific set
 is probably the easiest way to provide a configuration. Depending on the environment, known locations include:
 
 Path | Type | Environment
 --- | --- | ---
+`openapi.yaml` | classpath | All
+`openapi.json` | classpath | All
+`openapi.yaml` | file | All
+`openapi.json` | file | All
+`openapi.yaml` | servletpath | Web app (root of webapp)
+`openapi.json` | servletpath | Web app (root of webapp)
+`WEB-INF/openapi.yaml` | servletpath | Web app
+`WEB-INF/openapi.json` | servletpath | Web app
 `openapi-configuration.yaml` | classpath | All
 `openapi-configuration.json` | classpath | All
 `openapi-configuration.yaml` | file | All
@@ -801,9 +809,9 @@ depending on the environment/context, specifically:
 
 Out of the box, in addition to `JaxrsApplicationAndAnnotationScanner`, Swagger provides:
 
-`io.swagger.v3.jaxrs2.integration.JaxrsAnnotationScanner`: as `JaxrsApplicationAndAnnotationScanner` but not considering resources defined in JAX-RS application instance.
-`io.swagger.v3.jaxrs2.integration.JaxrsApplicationScanner`: only considering resources defined in JAX-RS application instance.
-`io.swagger.v3.oas.integration.GenericOpenApiScanner`: only considering resources defined in configuration `resourceClasses` or `resourcePackages`.
+* `io.swagger.v3.jaxrs2.integration.JaxrsAnnotationScanner`: as `JaxrsApplicationAndAnnotationScanner` but not considering resources defined in JAX-RS application instance.
+* `io.swagger.v3.jaxrs2.integration.JaxrsApplicationScanner`: only considering resources defined in JAX-RS application instance.
+* `io.swagger.v3.oas.integration.GenericOpenApiScanner`: only considering resources defined in configuration `resourceClasses` or `resourcePackages`.
 
 If none of these fits your need, you can provide a custom implementation of [OpenApiScanner](https://github.com/swagger-api/swagger-core/blob/2.0/modules/swagger-integration/src/main/java/io/swagger/v3/oas/integration/api/OpenApiScanner.java) and declare it with one of the mechanisms detailed above.
 
@@ -1186,7 +1194,7 @@ public class SwaggerSampleApplication extends Application <SwaggerSampleConfigur
     // or
     //environment.jersey().register(new OpenApiResource().configLocation("/integration/openapi-configuration.json"));
 
-    // or provide a openapi-configuration.json or yaml in classpath
+    // or provide an openapi.json or yaml / openapi-configuration.json or yaml in classpath
 
     // or
     //environment.jersey().register(new OpenApiResource().resourcePackage("io.swagger.sample.resource"));

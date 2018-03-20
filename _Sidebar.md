@@ -29,6 +29,7 @@
   * [Extending Reader](Swagger-2.X---Extensions#extending-reader)
   * [Extending core Resolver](Swagger-2.X---Extensions#extending-core-resolver)
 * [[Not using Maven|Swagger-2.X---Not-using-Maven]]
+* [[Migration from 1.5|Swagger-2.X---Migration-from-1.5]]
 ###### Integration 1.5.X
 * [[JAX-RS Setup|Swagger-Core-JAX-RS-Project-Setup-1.5.X]]
   * [[Jersey 1.X|Swagger-Core-Jersey-1.X-Project-Setup-1.5]]
