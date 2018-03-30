@@ -576,7 +576,7 @@ The simplest way to obtain an [OpenAPI](https://github.com/swagger-api/swagger-c
 is using the Default JAX-RS `Reader`:
 
 ```java
-Reader reader = new Reader();
+Reader reader = new Reader(new SwaggerConfiguration());
 OpenAPI openAPI = reader.read(MyResourceClass.class);
 // or reader.read(Stream.of(MyFirstResourceClass.class, MySecondResourceClass.class).collect(Collectors.toSet()));
 ```
