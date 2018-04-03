@@ -41,7 +41,7 @@ public interface ReaderListener {
 }
 ```
 
-Any class found during resource scanning with this annotation will be instantiated and invoked correspondingly. For example the following class:
+Any class found during resource scanning implementing this interface will be instantiated and invoked correspondingly. For example the following class:
 
 ```java
 public class BasePathModifier implements ReaderListener {
