@@ -48,7 +48,7 @@ of identifying resources from the ones configured by the JAX-RS environment, eve
 * Resources defined via JAX-RS `Application.getClasses()` - see [Jersey](https://github.com/swagger-api/swagger-samples/tree/2.0/java/java-jersey2-appclasses) and [RESTEasy](https://github.com/swagger-api/swagger-samples/tree/2.0/java/java-resteasy-appclasses) samples.
 * Resources defined e.g. in `resourcePackages` or `resourceClasses` init parameters of JAX-RS framework servlet - see [Jersey](https://github.com/swagger-api/swagger-samples/tree/2.0/java/java-jersey2-webxml) sample
 
-For example, adding `io.swagger.jaxrs2.integration.resources` to Jersey 2 container servlet/filter `jersey.config.server.provider.packages` init param is by itself sufficient to integrate Swagger and have it scan and expose resolved spec. (in `servlet-context-path/openapi.json` or `servlet-context-path/openapi.yaml`).
+For example, adding `io.swagger.v3.jaxrs2.integration.resources` to Jersey 2 container servlet/filter `jersey.config.server.provider.packages` init param is by itself sufficient to integrate Swagger and have it scan and expose resolved spec. (in `servlet-context-path/openapi.json` or `servlet-context-path/openapi.yaml`).
 
 Refer to [the samples](https://github.com/swagger-api/swagger-samples/tree/2.0/java) for examples of dependencies usage in different environment and configuration scenarios.
 
@@ -1014,7 +1014,7 @@ with configuration file in [known location](#known-locations)
       <init-param>
         <param-name>jersey.config.server.provider.packages</param-name>
         <param-value>
-            io.swagger.jaxrs2.integration.resources,
+            io.swagger.v3.jaxrs2.integration.resources,
             {your.application.packages}
         </param-value>
       </init-param>
@@ -1040,7 +1040,7 @@ with configuration file in [known location](#known-locations)
         <init-param>
             <param-name>jersey.config.server.provider.packages</param-name>
             <param-value>
-                io.swagger.jaxrs2.integration.resources,
+                io.swagger.v3.jaxrs2.integration.resources,
                 {your.application.packages}
             </param-value>
         </init-param>
@@ -1278,7 +1278,7 @@ You can also provide the file location and name as an init param.
        <init-param>
          <param-name>jersey.config.server.provider.packages</param-name>
          <param-value>
-             io.swagger.jaxrs2.integration.resources,
+             io.swagger.v3.jaxrs2.integration.resources,
              {your.application.packages}
          </param-value>
        </init-param>
@@ -1303,7 +1303,7 @@ You can also provide the file location and name as an init param.
          <init-param>
              <param-name>jersey.config.server.provider.packages</param-name>
              <param-value>
-                 io.swagger.jaxrs2.integration.resources,
+                 io.swagger.v3.jaxrs2.integration.resources,
                  {your.application.packages}
              </param-value>
          </init-param>
@@ -1341,7 +1341,7 @@ If you're defining it as a servlet:
       <init-param>
         <param-name>jersey.config.server.provider.packages</param-name>
         <param-value>
-            io.swagger.jaxrs2.integration.resources,
+            io.swagger.v3.jaxrs2.integration.resources,
             {your.application.packages}
         </param-value>
       </init-param>
@@ -1362,7 +1362,7 @@ And if as a filter:
         <init-param>
             <param-name>jersey.config.server.provider.packages</param-name>
             <param-value>
-                io.swagger.jaxrs2.integration.resources,
+                io.swagger.v3.jaxrs2.integration.resources,
                 {your.application.packages}
             </param-value>
         </init-param>
@@ -1389,7 +1389,7 @@ You can also use swagger specific init param in a similar way, e.g to scan a sub
       <init-param>
         <param-name>jersey.config.server.provider.packages</param-name>
         <param-value>
-            io.swagger.jaxrs2.integration.resources,
+            io.swagger.v3.jaxrs2.integration.resources,
             {your.application.packages}
         </param-value>
       </init-param>
@@ -1418,7 +1418,7 @@ If you're defining it as a servlet:
         <init-param>
             <param-name>jersey.config.server.provider.classnames</param-name>
             <param-value>
-                io.swagger.jaxrs2.integration.resources.OpenApiResource,
+                io.swagger.v3.jaxrs2.integration.resources.OpenApiResource,
                 {your.application.classes}
             </param-value>
         </init-param>
@@ -1439,7 +1439,7 @@ And if as a filter:
         <init-param>
             <param-name>jersey.config.server.provider.classnames</param-name>
             <param-value>
-                io.swagger.jaxrs2.integration.resources.OpenApiResource,
+                io.swagger.v3.jaxrs2.integration.resources.OpenApiResource,
                 {your.application.classes}
             </param-value>
         </init-param>
@@ -1477,7 +1477,7 @@ public class SampleApplication extends Application {
         //resources.add(SecondResource.class);
         //...
 
-        resources.add(io.swagger.jaxrs2.integration.resources.OpenApiResource.class);
+        resources.add(io.swagger.v3.jaxrs2.integration.resources.OpenApiResource.class);
         
         return resources;
     }

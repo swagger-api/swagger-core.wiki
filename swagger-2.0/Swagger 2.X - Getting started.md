@@ -194,7 +194,7 @@ In this case resources are identified and provided to `swagger-core` engine by t
 several scenarios in which the dependency to `swagger-jaxrs2-servlet-initializer` is not necessary, as Swagger integration mechanism is capable
 of identifying resources from the ones configured by the JAX-RS environment, even without swagger specific settings (e.g. `Application.getClasses()`, `resourcePackages` Jersey init parameter, and more.
 
-For example, adding `io.swagger.jaxrs2.integration.resources` to Jersey 2 container servlet/filter `jersey.config.server.provider.packages` init param is by itself sufficient to integrate Swagger and have it scan and expose resolved spec. (in `servlet-context-path/openapi.json` or `servlet-context-path/openapi.yaml`).
+For example, adding `io.swagger.v3.jaxrs2.integration.resources` to Jersey 2 container servlet/filter `jersey.config.server.provider.packages` init param is by itself sufficient to integrate Swagger and have it scan and expose resolved spec. (in `servlet-context-path/openapi.json` or `servlet-context-path/openapi.yaml`).
 
 Refer to [Dependencies](Swagger-2.X---Integration-and-configuration#dependencies) and [Exposing OpenAPI definition](Swagger-2.X---Integration-and-configuration#exposing-openapi-definition) for more details.
 
