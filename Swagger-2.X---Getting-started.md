@@ -19,7 +19,7 @@ One of the common **usage scenarios** is to integrate `swagger-jaxrs2` into an e
 to automatically provide and **expose its APIs definition**, which is kept **in sync** during the project lifecycle.
 Such definition can be the base for further processing/consumption, including **API documentation**
 (e.g with [swagger-ui](https://swagger.io/swagger-ui/), **API client generation** in various languages
-(e.g with [swagger-codegen](https://github.com/swagger-api/swagger-codegen]), custom processing, and so on.
+(e.g with [swagger-codegen](https://github.com/swagger-api/swagger-codegen)), custom processing, and so on.
 
 Such result is achieved by scanning JAX-RS resources and resolving their operations and used types, (also) 
 processing applied **annotations** (e.g. [Swagger](Swagger-2.X---Annotations), JAX-RS, Jackson, JAXB, etc.).
