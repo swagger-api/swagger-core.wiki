@@ -393,7 +393,7 @@ The output would be:
           description: the generated UUID
 ```
 
-`@Parameter` can be also used together with `@FormDataParam` in `multipart` scenarios to resolve the operation request body (see also the [spec](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#considerations-for-file-uploads), for example:
+`@Parameter` can be also used together with `@FormDataParam` in `multipart` scenarios to resolve the operation request body (see also the [spec](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#considerations-for-file-uploads)), for example:
 
 ```java
     @POST
