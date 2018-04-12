@@ -332,8 +332,6 @@ parameter to the operation, even if not bound to any method parameter.
 swagger-jaxrs2 reader engine considers this annotation along with JAX-RS annotations, parameter type and context as input 
 to resolve a method parameter into an OpenAPI Operation parameter.
 
-For method parameters bound to the request body, see [RequestBody](#requestbody) below
-
 The `@Parameter` can be used in place of or together with the JAX-RS parameter annotations (`@PathParam`, `@QueryParam`, `@HeaderParam`, `@FormParam` and `@BeanParam`). 
 While swagger-core / swagger-jaxrs2 scan these annotations by default, the `@Parameter`  allows to define more details for the parameter.
 
@@ -394,6 +392,73 @@ The output would be:
           format: uuid
           description: the generated UUID
 ```
+
+`@Parameter` can be also used together with `@FormDataParam` in `multipart` scenarios to resolve the operation request body (see also the [spec](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#considerations-for-file-uploads), for example:
+
+```java
+    @POST
+    @Path("/upload")
+    @Consumes(MediaType.MULTIPART_FORM_DATA)
+    public Response upload(
+            @Parameter(in = ParameterIn.HEADER, name = "Authorization")
+            @HeaderParam(HttpHeaders.AUTHORIZATION) String creds,
+
+            @Parameter(schema = @Schema(implementation = Pet.class))
+            @FormDataParam("petData") String pet,
+
+            @Parameter(schema = @Schema(type = "string", format = "binary", description = "file 1"))
+            @FormDataParam("file1") InputStream file1,
+
+            @Parameter(schema = @Schema(type = "string", format = "binary", description = "file 2"))
+            @FormDataParam("file2") InputStream file2,
+
+            @Parameter(schema = @Schema(type = "string", format = "binary", description = "file 3"))
+            @FormDataParam("file3") InputStream file3) {
+...
+}
+```
+
+would resolve to:
+
+```yaml
+  /upload:
+    post:
+      operationId: upload
+      parameters:
+      - name: Authorization
+        in: header
+        schema:
+          type: string
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                petData:
+                  $ref: '#/components/schemas/Pet'
+                file1:
+                  type: string
+                  description: file 1
+                  format: binary
+                file2:
+                  type: string
+                  description: file 2
+                  format: binary
+                file3:
+                  type: string
+                  description: file 3
+                  format: binary
+      responses:
+        default:
+          description: default response
+          content:
+            application/json: {}
+...
+```
+
+For further method parameters bound to the request body, see [RequestBody](#requestbody) below.
+
 
 Multiple `@Parameter` annotations can also be used in `parameters` field of `@Operation` annotation or as direct annotation(s) at method level; 
 this can be handy in various scenarios, for example:
