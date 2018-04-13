@@ -1634,7 +1634,6 @@ components:
   securitySchemes:
     myOauth2Security:
       type: oauth2
-      name: myOauth2Security
       in: header
       flows:
         implicit:
@@ -1717,7 +1716,6 @@ components:
   securitySchemes:
     myOauth2Security:
       type: oauth2
-      name: myOauth2Security
       in: header
       flows:
         implicit:
