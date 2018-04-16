@@ -60,7 +60,7 @@ Table of contents:
 * [Swagger Definition](#swagger-definition)
 * [Customising the Swagger Definition](#customising-the-swagger-definition) 
 
-**For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs) are available as well.**
+**For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/v1.5.X/apidocs) are available as well.**
 
 ## Quick Annotation Overview
 
@@ -92,7 +92,7 @@ Name | Description
 
 ## Resource API Declaration
 
-### [@Api](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Api.html)
+### [@Api](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/Api.html)
 
 In Swagger 2.0, resources were replaced by tags, and this impacts the `@Api` annotation. It is no longer used to declare a resource, and it is now used to apply definitions for all the operations defined under it.
  
@@ -124,11 +124,11 @@ The boolean `hidden` property can be used to entirely hide an @Api even if it de
 
 In swagger-core 1.5.X, `description()`, `basePath()`, and `position()` are no longer used.
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Api.html).**
+**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/Api.html).**
 
 ## Operation Declaration
 
-### [@ApiOperation](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiOperation.html)
+### [@ApiOperation](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiOperation.html)
 
 The `@ApiOperation` is used to declare a single operation. An operation is considered a unique combination of a path and a HTTP method.
 
@@ -170,9 +170,9 @@ The output would be:
 ```
 
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiOperation.html).**
+**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiOperation.html).**
 
-### [@ApiResponses](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponses.html), [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
+### [@ApiResponses](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiResponses.html), [@ApiResponse](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiResponse.html)
 
 It's a common practice to return errors (or other success messages) using HTTP status codes. While the general return type of an operation is defined in the [@ApiOperation](#apioperation), the rest of the return codes should be described using these annotations.
 
@@ -190,9 +190,9 @@ If the response is accompanied with a body, the body model can be described as w
 
 In swagger-core 1.5.X, you can also add description of response headers as seen in the example above.
 
-**For further details about this annotation, usage and edge cases, check out the javadocs ([@ApiResponses](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponses.html), [@ApiResponse](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiResponse.html))**.
+**For further details about this annotation, usage and edge cases, check out the javadocs ([@ApiResponses](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiResponses.html), [@ApiResponse](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiResponse.html))**.
 
-### [@Authorization](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Authorization.html), [@AuthorizationScope](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/AuthorizationScope.html)
+### [@Authorization](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/Authorization.html), [@AuthorizationScope](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/AuthorizationScope.html)
 
 These annotations are used as input to [@Api](#api) and [@ApiOperation](#apioperation) only, and not directly on the resources and operations. Once you've declared and configured which authorization schemes you support in your API, you can use these annotation to note which authorization scheme is required on a resource or a specific operation. The `@AuthorizationScope` is specific to the case of an OAuth2 authorization scheme where you may want to specify specific supported scopes.
 
@@ -224,9 +224,9 @@ The output would be:
 ]
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs ([@Authorization](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Authorization.html), [@AuthorizationScope](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/AuthorizationScope.html))**.
+**For further details about this annotation, usage and edge cases, check out the javadocs ([@Authorization](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/Authorization.html), [@AuthorizationScope](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/AuthorizationScope.html))**.
 
-### [@ApiParam](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiParam.html)
+### [@ApiParam](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiParam.html)
 
 The `@ApiParam` is used solely with the JAX-RS parameter annotations (`@PathParam`, `@QueryParam`, `@HeaderParam`, `@FormParam` and in JAX-RS 2, `@BeanParam`). While swagger-core scans these annotations by default, the `@ApiParam` can be used to add more details on the parameters or change the values as they are read from the code.
 
@@ -269,9 +269,9 @@ The output would be:
 ]
 ```
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiParam.html).**
+**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiParam.html).**
 
-### [@ApiImplicitParam](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiImplicitParam.html), [@ApiImplicitParams](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiImplicitParams.html)
+### [@ApiImplicitParam](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiImplicitParam.html), [@ApiImplicitParams](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiImplicitParams.html)
 
 You may wish you describe operation parameters manually. This can be for various reasons, for example:
 * Using Servlets which don't use JAX-RS annotations.
@@ -322,9 +322,9 @@ In the above sample we can see a Servlet definition with several parameters. The
 ]
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs ([@ApiImplicitParam](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiImplicitParam.html), [@ApiImplicitParams](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiImplicitParams.html))**.
+**For further details about this annotation, usage and edge cases, check out the javadocs ([@ApiImplicitParam](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiImplicitParam.html), [@ApiImplicitParams](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiImplicitParams.html))**.
 
-### [@ResponseHeader](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ResponseHeader.html)
+### [@ResponseHeader](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ResponseHeader.html)
 
 If you want to describe a response header, you can simply add it to your [@ApiOperation](#apioperation) or [@ApiResponse](#apiresponses-apiresponse), while supplying the name of the header, a description and a type.
 
@@ -339,11 +339,11 @@ For example, in a given response, it would look as follows:
 ```
 
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ResponseHeader.html).**
+**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ResponseHeader.html).**
 
 ## Model Declaration
 
-### [@ApiModel](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiModel.html)
+### [@ApiModel](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiModel.html)
 
 Swagger-core builds the model definitions based on the references to them throughout the API introspection. The `@ApiModel` allows you to manipulate the meta data of a model from a simple description or name change to a definition of polymorphism.
 
@@ -380,9 +380,9 @@ https://github.com/swagger-api/swagger-samples/blob/master/java/java-jaxrs/src/m
 
 https://github.com/swagger-api/swagger-samples/blob/master/java/java-jaxrs/src/main/java/io/swagger/sample/model/Vehicle.java
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiModel.html).**
+**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiModel.html).**
 
-### [@ApiModelProperty](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiModelProperty.html)
+### [@ApiModelProperty](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiModelProperty.html)
 
 While swagger-core will introspect fields and setters/getters, it will also read and process JAXB annotations. The `@ApiModelProperty` allows controlling Swagger-specific definitions such as allowed values, and additional notes. It also offers additional filtering properties in case you want to hide the property in certain scenarios.
 
@@ -411,11 +411,11 @@ The output of it would be:
       }
 ```
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ApiModelProperty.html).**
+**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ApiModelProperty.html).**
 
 ## Swagger Definition
 
-### [@SwaggerDefinition](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/SwaggerDefinition.html)
+### [@SwaggerDefinition](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/SwaggerDefinition.html)
 
 The SwaggerDefinition annotation provides properties corresponding to many (but not all) top-level properties of the [Swagger](http://swagger.io/specification#swagger-object) object, allowing you to set these for your auto-generated definition. The annotation can be on any class scanned during the Swagger auto-configuration process, i.e. it does not have to be on a JAX-RS API class but could just be on a marker/config interface, for example:
 
@@ -452,7 +452,7 @@ The properties shown above will result in the corresponding metadata to be added
 
 If you have multiple @SwaggerDefinition annotations they will be aggregated in the order they are found - any duplicate annotation properties will overwrite previous ones.
 
-### [@Info](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Info.html)
+### [@Info](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/Info.html)
 
 The @Info annotation adds general metadata properties for a Swagger definition - corresponding to the [Info](http://swagger.io/specification#infoObject) object in the specification. As in the example above:
 
@@ -468,9 +468,9 @@ The @Info annotation adds general metadata properties for a Swagger definition -
 ...
 ```
 
-See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Info.html) for a complete list of supported properties.
+See the [javadoc](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/Info.html) for a complete list of supported properties.
 
-### [@Contact](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Contact.html)
+### [@Contact](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/Contact.html)
 
 The @Contact annotation adds contact properties to the @Info section of a Swagger definition - corresponding to the [Contact](http://swagger.io/specification#contactObject) object in the specification. As in the example above:
 
@@ -488,9 +488,9 @@ The @Contact annotation adds contact properties to the @Info section of a Swagge
 ...
 ```
 
-See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Contact.html) for a list of supported properties.
+See the [javadoc](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/Contact.html) for a list of supported properties.
 
-### [@License](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/License.html)
+### [@License](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/License.html)
 
 The @License annotation adds license properties to the @Info section of a Swagger definition - corresponding to the [License](http://swagger.io/specification#licenseObject) object in the specification. As in the example above:
 
@@ -506,9 +506,9 @@ The @License annotation adds license properties to the @Info section of a Swagge
 ...
 ```
 
-See the [javadoc](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/License.html) for a list of supported properties. 
+See the [javadoc](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/License.html) for a list of supported properties.
 
-### [@Extension](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/Extension.html)
+### [@Extension](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/Extension.html)
 
 The extension annotation allows for adding of [extension properties](http://swagger.io/specification#vendorExtensions) to a Swagger definition. It is currently supported within the  @ApiOperation, @Info and @Tag annotations. There are two ways to use it:
 
@@ -560,7 +560,7 @@ which will result in the following json:
 
 which wraps the contained extension properties in a JSON object.
 
-### [@ExtensionProperty](http://docs.swagger.io/swagger-core/current/apidocs/index.html?io/swagger/annotations/ExtensionProperty.html)
+### [@ExtensionProperty](http://docs.swagger.io/swagger-core/v1.5.X/apidocs/index.html?io/swagger/annotations/ExtensionProperty.html)
 
 An individual property within an extension - see previous [@Extension](#extension) section for examples.
 
