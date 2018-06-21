@@ -190,5 +190,5 @@ public class MyCustomResolver extends ModelResolver {
 and register it:
 
 ```java
-ModelConverters.getInstance().addConverter(new MyCustomResolver());
+ModelConverters.getInstance().addConverter(new MyCustomResolver(Json.mapper()));
 ```
