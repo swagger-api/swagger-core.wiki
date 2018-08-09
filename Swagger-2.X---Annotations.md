@@ -22,7 +22,7 @@ This page introduces the annotations provided by swagger-core. They are grouped 
 The documentation for each annotation is meant as an overview of its usage. 
 Each annotation also has links to its javadocs (both on the header and at the end of the overview).
 
-**For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/) and [petstore sample](https://github.com/swagger-api/swagger-samples/tree/2.0/java/java-jersey2-petstore) are available as well.**
+**For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/) and [petstore sample](https://github.com/swagger-api/swagger-samples/tree/2.0/java/java-jersey2-petstore) are available as well.**
 
 At the very least:
 
@@ -95,7 +95,7 @@ Name | Description
 
 ## OpenAPI Annotations
 
-### [@OpenAPIDefinition](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/OpenAPIDefinition.html)
+### [@OpenAPIDefinition](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/OpenAPIDefinition.html)
 
 The `@OpenAPIDefinition` annotation may be used at class level to populate the definition-level fields of the OpenAPI document, 
 as in the example below.
@@ -135,9 +135,9 @@ See also related annotations sections below.
     )
 ```
 
-See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/OpenAPIDefinition.html) for a complete list of supported properties.
+See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/OpenAPIDefinition.html) for a complete list of supported properties.
 
-### [@Info](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/info/Info.html)
+### [@Info](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/info/Info.html)
 
 The `@Info` annotation may be used in [io.swagger.v3.oas.annotations.OpenAPIDefinition#info()](#operation) to populate 
 the Info section of the OpenAPI document, as in the example below.
@@ -155,9 +155,9 @@ in the specification.
       )
 )
 ```
-See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/info/Info.html) for a complete list of supported properties.
+See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/info/Info.html) for a complete list of supported properties.
 
-### [@Contact](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/info/Contact.html)
+### [@Contact](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/info/Contact.html)
 
 The ``@Contact`` annotation adds contact properties to the ``@Info`` section of an OpenAPI definition - corresponding to the [Contact](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#contactObject) object in the specification, as in the example below:
 
@@ -173,9 +173,9 @@ The ``@Contact`` annotation adds contact properties to the ``@Info`` section of 
 )
 ```
 
-See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/info/Contact.html) for a list of supported properties.
+See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/info/Contact.html) for a list of supported properties.
 
-### [@License](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/info/License.html)
+### [@License](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/info/License.html)
 
 The ``@License`` annotation adds license properties to the ``@Info`` section of an OpenAPI definition - corresponding to the [License](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#licenseObject) object in the specification. As in the example above:
 
@@ -191,13 +191,13 @@ The ``@License`` annotation adds license properties to the ``@Info`` section of 
 )
 ```
 
-See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/info/License.html) for a list of supported properties.
+See the [javadoc](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/info/License.html) for a list of supported properties.
 
 ----
 
 ## Operation Annotations
 
-### [@Operation](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/Operation.html)
+### [@Operation](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/Operation.html)
 
 The annotation may be used to define a resource method as an OpenAPI Operation, and/or to define additional properties for the Operation.
 
@@ -321,10 +321,10 @@ The output for Example 2 would be:
           description: User not found
 ```
 
-**For further details about this annotation, check out the [javadocs](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/Operation.html)
-and usage examples in [tests](https://github.com/swagger-api/swagger-core/tree/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources)**
+**For further details about this annotation, check out the [javadocs](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/Operation.html)
+and usage examples in [tests](https://github.com/swagger-api/swagger-core/tree/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources)**
 
-### [@Parameter](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/Parameter.html)
+### [@Parameter](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/Parameter.html)
 
 The annotation may be used on a method parameter to define it as a parameter for the operation, and/or to define additional 
 properties for the Parameter. It can also be used independently in Operation.parameters() or at method level to add a 
@@ -620,10 +620,10 @@ The same result is obtained applying the annotation at method level.
     }
 ```
 
-**For further details about this annotation, check out the [javadocs](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/Parameter.html)
-and usage examples in [tests](https://github.com/swagger-api/swagger-core/tree/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources)**
+**For further details about this annotation, check out the [javadocs](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/Parameter.html)
+and usage examples in [tests](https://github.com/swagger-api/swagger-core/tree/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources)**
 
-### [@RequestBody](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/parameters/RequestBody.html)
+### [@RequestBody](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/parameters/RequestBody.html)
 
 The annotation may be used on a method parameter to define it as the Request Body of the operation, and/or to define 
 additional properties for such request body. It maps to [OpenAPI spec RequestBody](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#requestBodyObject)
@@ -721,11 +721,11 @@ post:
       description: no description
 ```
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/parameters/RequestBody.html))
-and usage examples in specific [test class](https://github.com/swagger-api/swagger-core/tree/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/requests/RequestBodyTest.java) and [other tests](https://github.com/swagger-api/swagger-core/tree/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources).**
+**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/parameters/RequestBody.html))
+and usage examples in specific [test class](https://github.com/swagger-api/swagger-core/tree/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/requests/RequestBodyTest.java) and [other tests](https://github.com/swagger-api/swagger-core/tree/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources).**
 
 
-### [@ApiResponse](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/responses/ApiResponse.html)
+### [@ApiResponse](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/responses/ApiResponse.html)
 
 The annotation may be used at method level or as field of [@Operation](#operation) to define one or more responses of the Operation.
 It maps to [OpenAPI spec ApiResponse](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#responseObject)
@@ -928,10 +928,10 @@ In this case the result would be:
         description: Invalid username/password supplied
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs [@ApiResponse](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/responses/ApiResponse.html))
-and usage examples in specific [test class](https://github.com/swagger-api/swagger-core/tree/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/ResponsesResource.java) and [other tests](https://github.com/swagger-api/swagger-core/tree/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources).**
+**For further details about this annotation, usage and edge cases, check out the javadocs [@ApiResponse](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/responses/ApiResponse.html))
+and usage examples in specific [test class](https://github.com/swagger-api/swagger-core/tree/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/ResponsesResource.java) and [other tests](https://github.com/swagger-api/swagger-core/tree/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources).**
 
-### [@Tag](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/tags/Tag.html)
+### [@Tag](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/tags/Tag.html)
 
 The annotation may be applied at class or method level, or in [@Operation#tags()](#operation) to define tags for the 
 single operation (when applied at method level) or for all operations of a class (when applied at class level).
@@ -1032,11 +1032,11 @@ tags:
 
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs [@Tag](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/tags/Tag.html))
-and usage examples in specific [test class](https://github.com/swagger-api/swagger-core/tree/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/TagsResource.java) and [other tests](https://github.com/swagger-api/swagger-core/tree/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources).**
+**For further details about this annotation, usage and edge cases, check out the javadocs [@Tag](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/tags/Tag.html))
+and usage examples in specific [test class](https://github.com/swagger-api/swagger-core/tree/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/TagsResource.java) and [other tests](https://github.com/swagger-api/swagger-core/tree/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources).**
 
 
-### [@Server](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/servers/Server.html)
+### [@Server](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/servers/Server.html)
 
 The annotation may be applied at class or method level, or in [@Operation#servers()](#operation) to define servers for the 
 single operation (when applied at method level) or for all operations of a class (when applied at class level).
@@ -1218,14 +1218,14 @@ servers:
 
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs [@Server](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/servers/Server.html))
+**For further details about this annotation, usage and edge cases, check out the javadocs [@Server](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/servers/Server.html))
 and usage examples in specific [test class](https://github.com/swagger-api/swagger-core/tree/2.0/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/ServersResource.java) and [other tests](https://github.com/swagger-api/swagger-core/tree/2.0/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources).**
 
 **Note: class level servers annotation are supported in latest `2.0.0-SNAPSHOT` and next release**
 
 <!-- TODO update branch of test classes links -->
 
-### [@Callback](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/callbacks/Callback.html)
+### [@Callback](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/callbacks/Callback.html)
 
 The annotation may be used at method level to add one ore more callbacks to the operation definition.
 
@@ -1317,11 +1317,11 @@ callbacks:
             
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs [@Callback](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/callbacks/Callback.html))
-and usage examples in specific [test resource class](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/SimpleCallbackResource.java)
-and [test class](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/callbacks/CallbackTest.java).**
+**For further details about this annotation, usage and edge cases, check out the javadocs [@Callback](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/callbacks/Callback.html))
+and usage examples in specific [test resource class](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/SimpleCallbackResource.java)
+and [test class](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/callbacks/CallbackTest.java).**
 
-### [@Link](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/links/Link.html)
+### [@Link](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/links/Link.html)
 
 The annotation may be applied in [@ApiResponse#links()](#apiresponse) to add OpenAPI links to a response.
 
@@ -1410,14 +1410,14 @@ paths:
             
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs [@Link](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/links/Link.html)
-and [test class](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/pathItems/OperationsWithLinksTest.java).**
+**For further details about this annotation, usage and edge cases, check out the javadocs [@Link](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/links/Link.html)
+and [test class](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/pathItems/OperationsWithLinksTest.java).**
 
 ----
 
 ## Media Annotations
 
-### [@Schema](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/media/Schema.html)
+### [@Schema](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/media/Schema.html)
 
 
 The annotation may be used to define a Schema for a set of elements of the OpenAPI spec, and/or to define additional 
@@ -1473,12 +1473,12 @@ And/Or in the `schema` field of `@Parameter`, `@Header` or `@Content` annotation
 
 **For further details about this annotation, usage and edge cases, check out:**
 
-* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/media/Schema.html)**
-* **usage examples in [test "models"](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-core/src/test/java/io/swagger/v3/core/oas/models)**
-* **[core tests](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-core/src/test/java/io/swagger/v3/core)**
-* **[jaxrs tests](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2)**
+* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/media/Schema.html)**
+* **usage examples in [test "models"](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-core/src/test/java/io/swagger/v3/core/oas/models)**
+* **[core tests](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-core/src/test/java/io/swagger/v3/core)**
+* **[jaxrs tests](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2)**
 
-### [@ArraySchema](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/media/ArraySchema.html)
+### [@ArraySchema](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/media/ArraySchema.html)
 
 The annotation may be used to define a schema of type "array" for a set of elements of the OpenAPI spec, and/or to define additional 
 properties for the schema. It is applicable e.g. to parameters, schema classes (aka "models"), properties of such  
@@ -1560,13 +1560,13 @@ components:
 
 **For further details about this annotation, usage and edge cases, check out:**
 
-* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/media/ArraySchema.html)**
-* **usage examples in [test "models"](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-core/src/test/java/io/swagger/v3/core/oas/models)**
-* **[core tests](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-core/src/test/java/io/swagger/v3/core)**
-* **[jaxrs tests](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2)**
+* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/media/ArraySchema.html)**
+* **usage examples in [test "models"](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-core/src/test/java/io/swagger/v3/core/oas/models)**
+* **[core tests](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-core/src/test/java/io/swagger/v3/core)**
+* **[jaxrs tests](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2)**
 
 
-### [@Content](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/media/Content.html)
+### [@Content](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/media/Content.html)
 
 
 The annotation may be used to define the content/media type  of a parameter, request or response, by definining it as field 
@@ -1599,15 +1599,15 @@ responses:
 
 **For further details about this annotation, usage and edge cases, check out:**
 
-* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/media/Content.html)**
-* **[tests resource classes](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources)**
-* **[jaxrs2 tests](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2)**
+* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/media/Content.html)**
+* **[tests resource classes](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources)**
+* **[jaxrs2 tests](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2)**
 
 ----
 
 ## Security Annotations
 
-###  [@SecurityScheme](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/security/SecurityScheme.html)
+###  [@SecurityScheme](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/security/SecurityScheme.html)
 
 The annotation may be used at class level (also on multiple classes) to add securitySchemes to spec components section.
 
@@ -1646,12 +1646,12 @@ components:
 
 **For further details about this annotation, usage and edge cases, check out:**
 
-* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/security/SecurityScheme.html)**
-* **[test resource classes](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/SecurityResource.java)**
-* **[jaxrs2 tests](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/security/SecurityTests.java)**
+* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/security/SecurityScheme.html)**
+* **[test resource classes](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/SecurityResource.java)**
+* **[jaxrs2 tests](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/security/SecurityTests.java)**
 
 
-###  [@SecurityRequirement](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/security/SecurityRequirement.html)
+###  [@SecurityRequirement](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/security/SecurityRequirement.html)
 
 The annotation may be applied at class or method level, or in [@Operation#security()](#operation) to define security requirements 
 for the single operation (when applied at method level) or for all operations of a class (when applied at class level).
@@ -1728,21 +1728,21 @@ components:
 
 **For further details about this annotation, usage and edge cases, check out:**
 
-* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/security/SecurityRequirement.html)**
-* **[test resource classes](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/SecurityResource.java)**
-* **[jaxrs2 tests](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/security/SecurityTests.java)**
+* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/security/SecurityRequirement.html)**
+* **[test resource classes](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/SecurityResource.java)**
+* **[jaxrs2 tests](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/security/SecurityTests.java)**
 
 ----
 
 ## Extensions Annotations
 
-### [@Extension](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/extensions/Extension.html)
+### [@Extension](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/extensions/Extension.html)
 
 The extension annotation allows adding  [vendor extensions](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md#specificationExtensions) to an OpenAPI definition. 
 
-See [test resource classes](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/extensions) for usage examples
+See [test resource classes](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/extensions) for usage examples
 
-### [@ExtensionProperty](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/extensions/ExtensionProperty.html)
+### [@ExtensionProperty](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/extensions/ExtensionProperty.html)
 
 An individual property within an extension - see previous [@Extension](#extension) section for examples.
 
@@ -1771,7 +1771,7 @@ x-codes:
 
 ## Other Annotations
 
-###  [@Hidden](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/Hidden.html)
+###  [@Hidden](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/Hidden.html)
 
 Marks a given resource, class or bean type as hidden, skipping while reading / resolving.
 
@@ -1842,10 +1842,10 @@ components:
 
 **For further details about this annotation, usage and edge cases, check out:**
 
-* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/Hidden.html)**
-* **[test class](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/HiddenAnnotatedUserResource.java)**
+* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/Hidden.html)**
+* **[test class](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/HiddenAnnotatedUserResource.java)**
 
-###  [@ExternalDocumentation](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/ExternalDocumentation.html)
+###  [@ExternalDocumentation](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/ExternalDocumentation.html)
 
 The annotation may be used at method level or as field of [Operation#externalDocs](#operation) to add a reference to an external resource for 
 extended documentation of an `Operation`.
@@ -1919,7 +1919,7 @@ components:
 
 **For further details about this annotation, usage and edge cases, check out:**
 
-* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.2/apidocs/io/swagger/v3/oas/annotations/ExternalDocumentation.html)**
+* **the [javadocs](http://docs.swagger.io/swagger-core/v2.0.3/apidocs/io/swagger/v3/oas/annotations/ExternalDocumentation.html)**
 * **[petstore sample](https://github.com/swagger-api/swagger-samples/tree/2.0/java/java-jersey2-petstore)**
-* **[test resources](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources)**
-* **[OpenAPIDefinition test](https://github.com/swagger-api/swagger-core/blob/v2.0.2/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/definition/OpenApiDefinitionTest.java)**
+* **[test resources](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources)**
+* **[OpenAPIDefinition test](https://github.com/swagger-api/swagger-core/blob/v2.0.3/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/definition/OpenApiDefinitionTest.java)**
