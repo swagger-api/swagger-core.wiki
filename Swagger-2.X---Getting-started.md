@@ -28,6 +28,8 @@ An [extension mechanism](Swagger-2.X---Extensions) allows to further customize a
 
 Check out [Quick start](#quick-start) below, or jump to [Integration and configuration](Swagger-2.X---Integration-and-configuration).
 
+**Note:** [Quick start](#quick-start) and related sections detail the steps needed to integrate swagger **at runtime**; since version 2.0.5, `swagger-core` project also provides [maven](https://github.com/swagger-api/swagger-core/tree/master/modules/swagger-maven-plugin/README.md) and [gradle](https://github.com/swagger-api/swagger-core/tree/master/modules/swagger-gradle-plugin/README.md) plugins to resolve an OpenAPI definition **at build time**. As these are based on the same resolving and configuration mechanisms, most information in the wiki applies also in this case.
+
 ## Quick start
 
 _Swagger uses maven for build and deployment and its artifacts are available at Maven Central. 
