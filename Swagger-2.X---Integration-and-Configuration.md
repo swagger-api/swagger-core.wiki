@@ -899,6 +899,22 @@ Property | Data type | Equivalent init param
 
 Default to `true`. By setting this flag to false only `Operation` annotated methods are considered.
 
+---
+
+Since |Property | Data type | Equivalent init param
+--- | --- | ---
+Since 2.0.6 | `modelConverterClasses` | Set / Comma separated string | `openApi.configuration.modelConverters`
+
+set of custom ModelConverters to be applied.
+
+---
+
+Since |Property | Data type | Equivalent init param
+--- | --- | ---
+Since 2.0.6 | `objectMapperProcessor` | String | `openApi.configuration.objectMapperProcessor`
+
+implementation of `io.swagger.v3.oas.integration.api.ObjectMapperProcessor` interface, allowing to customize Jackson object mapper in use.
+
 ### Configuration file example
 
 ```json
