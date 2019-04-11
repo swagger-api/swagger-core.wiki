@@ -56,10 +56,10 @@ Would allow you to override the title from a system-property.
 
 ### Filters
 
-You can provide an [OpenAPISpecFilter](https://github.com/swagger-api/swagger-core/blob/2.0/modules/swagger-core/src/main/java/io/swagger/v3/core/filter/OpenAPISpecFilter.java) implementation in [configuration](#configuration)
+You can provide an [OpenAPISpecFilter](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-core/src/main/java/io/swagger/v3/core/filter/OpenAPISpecFilter.java) implementation in [configuration](#configuration)
 to be able to filter out or even completely change the resolved definition.
 
-When implementing the filter, extending [AbstractSpecFilter](https://github.com/swagger-api/swagger-core/blob/2.0/modules/swagger-core/src/main/java/io/swagger/v3/core/filter/AbstractSpecFilter.java) is probably the most
+When implementing the filter, extending [AbstractSpecFilter](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-core/src/main/java/io/swagger/v3/core/filter/AbstractSpecFilter.java) is probably the most
 convenient option, as it allows to override only the needed filter method.
 
 
@@ -103,11 +103,11 @@ Please check out [Resource scanning](Swagger-2.X---Integration-and-configuration
 ### Extending Reader
 
 As mentioned in [Resolve the OpenAPI Definition](Swagger-2.X---Integration-and-configuration#resolve-the-openapi-definition),
-the [default JAX-RS reader](https://github.com/swagger-api/swagger-core/blob/2.0/modules/swagger-jaxrs2/src/main/java/io/swagger/v3/jaxrs2/Reader.java)
+the [default JAX-RS reader](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-jaxrs2/src/main/java/io/swagger/v3/jaxrs2/Reader.java)
 is responsible for the core logic which builds the OpenAPI definition out of JAX-RS resources and applied configuration.
 
 In cases where you want to customize such logic (e.g. you might want to also consider custom annotations, or any other available metadata), you can provide
-your own implementation of Reader, implementing [OpenApiReader interface](https://github.com/swagger-api/swagger-core/blob/2.0/modules/swagger-integration/src/main/java/io/swagger/v3/oas/integration/api/OpenApiReader.java)
+your own implementation of Reader, implementing [OpenApiReader interface](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-integration/src/main/java/io/swagger/v3/oas/integration/api/OpenApiReader.java)
 and providing the qualified class name in the [Configuration](Swagger-2.X---Integration-and-configuration#configuration):
 
 ```yaml
@@ -130,11 +130,11 @@ or you can provide a completely customized reader implementation with the same m
 
 ### Extending core Resolver
 
-`swagger-core` converter/resolver logic is responsible for resolving types into [OpenAPI schemas](https://github.com/swagger-api/swagger-core/blob/2.0/modules/swagger-models/src/main/java/io/swagger/v3/oas/models/media/Schema.java).
+`swagger-core` converter/resolver logic is responsible for resolving types into [OpenAPI schemas](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-models/src/main/java/io/swagger/v3/oas/models/media/Schema.java).
 This applies e.g to response schemas, request body, parameters, etc, and uses as input the POJO classes together with available metadata, including various
 annotations (e.g. [Swagger](Swagger-2.X---Annotations), JAX-RS, Jackson, JAXB, etc.).
 
-You can customize such logic by implementing your own [ModelConverter](https://github.com/swagger-api/swagger-core/blob/2.0/modules/swagger-core/src/main/java/io/swagger/v3/core/converter/ModelConverter.java) (or chain of these, e.g. each handling a different type):
+You can customize such logic by implementing your own [ModelConverter](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-core/src/main/java/io/swagger/v3/core/converter/ModelConverter.java) (or chain of these, e.g. each handling a different type):
 
 ```java
 public class SamplePropertyConverter implements ModelConverter {
@@ -167,7 +167,7 @@ ModelConverters.getInstance().addConverter(new SamplePropertyConverter());
 
 Check out [test samples](https://github.com/swagger-api/swagger-core/tree/2.0/modules/swagger-core/src/test/java/io/swagger/v3/core/converting/override) for same more examples.
 
-You can also extend [ModelResolver](https://github.com/swagger-api/swagger-core/blob/2.0/modules/swagger-core/src/main/java/io/swagger/v3/core/jackson/ModelResolver.java) (default implementation of `ModelConverter`) and override specific `resolve..` methods to fine tune only a subset of definition properties, e.g.:
+You can also extend [ModelResolver](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-core/src/main/java/io/swagger/v3/core/jackson/ModelResolver.java) (default implementation of `ModelConverter`) and override specific `resolve..` methods to fine tune only a subset of definition properties, e.g.:
 
 ```java
 public class MyCustomResolver extends ModelResolver {
