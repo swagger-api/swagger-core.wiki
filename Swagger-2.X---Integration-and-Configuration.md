@@ -102,7 +102,7 @@ Swagger provides two out-of-the-box mechanisms to have the resolved OpenAPI defi
 
 ### OpenApiResource
 
-[OpenApiResource](https://github.com/swagger-api/swagger-core/blob/2.0/modules/swagger-jaxrs2/src/main/java/io/swagger/v3/jaxrs2/integration/resources/OpenApiResource.java) and [AcceptHeaderOpenApiResource](https://github.com/swagger-api/swagger-core/blob/2.0/modules/swagger-jaxrs2/src/main/java/io/swagger/v3/jaxrs2/integration/resources/AcceptHeaderOpenApiResource.java)
+[OpenApiResource](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-jaxrs2/src/main/java/io/swagger/v3/jaxrs2/integration/resources/OpenApiResource.java) and [AcceptHeaderOpenApiResource](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-jaxrs2/src/main/java/io/swagger/v3/jaxrs2/integration/resources/AcceptHeaderOpenApiResource.java)
 are JAX-RS resources exposing the definition via :
 
 * `/openapi.json` (`OpenApiResource`)
@@ -572,7 +572,7 @@ however use of such `contexts` is not necessary to be able to resolve an OpenAPI
 
 ### Reader
 
-The simplest way to obtain an [OpenAPI](https://github.com/swagger-api/swagger-core/blob/2.0/modules/swagger-models/src/main/java/io/swagger/v3/oas/models/OpenAPI.java) instance (Java POJO implementing the OpenAPI definition)
+The simplest way to obtain an [OpenAPI](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-models/src/main/java/io/swagger/v3/oas/models/OpenAPI.java) instance (Java POJO implementing the OpenAPI definition)
 is using the Default JAX-RS `Reader`:
 
 ```java
@@ -597,7 +597,7 @@ Please note that such mechanism to resolve a definition out of a set of resource
 ### Converter
 
 If you only care about definitions, even not in a JAX-RS environment, you can also directly use `swagger-core` converter logic to obtain corresponding
-[OpenAPI schemas](https://github.com/swagger-api/swagger-core/blob/2.0/modules/swagger-models/src/main/java/io/swagger/v3/oas/models/media/Schema.java):
+[OpenAPI schemas](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-models/src/main/java/io/swagger/v3/oas/models/media/Schema.java):
 
 ```java
 final Map<String, Schema> schemas = ModelConverters.getInstance().readAll(cls);
@@ -813,7 +813,7 @@ Out of the box, in addition to `JaxrsApplicationAndAnnotationScanner`, Swagger p
 * `io.swagger.v3.jaxrs2.integration.JaxrsApplicationScanner`: only considering resources defined in JAX-RS application instance.
 * `io.swagger.v3.oas.integration.GenericOpenApiScanner`: only considering resources defined in configuration `resourceClasses` or `resourcePackages`.
 
-If none of these fits your need, you can provide a custom implementation of [OpenApiScanner](https://github.com/swagger-api/swagger-core/blob/2.0/modules/swagger-integration/src/main/java/io/swagger/v3/oas/integration/api/OpenApiScanner.java) and declare it with one of the mechanisms detailed above.
+If none of these fits your need, you can provide a custom implementation of [OpenApiScanner](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-integration/src/main/java/io/swagger/v3/oas/integration/api/OpenApiScanner.java) and declare it with one of the mechanisms detailed above.
 
 ----
 
