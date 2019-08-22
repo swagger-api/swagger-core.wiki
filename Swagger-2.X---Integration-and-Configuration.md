@@ -555,9 +555,9 @@ public class MyBootstrap {
 
 #### Service loader
 
-Alternatively you can provide an implementation of `io.swagger.oas.integration.api.OpenAPIConfigBuilder` returning a configuration instance which will be applied to your integration, adding the following file to your `META-INF/services` directory, using standard Java service loader mechanism.
+Alternatively you can provide an implementation of `io.swagger.v3.oas.integration.api.OpenAPIConfigBuilder` returning a configuration instance which will be applied to your integration, adding the following file to your `META-INF/services` directory, using standard Java service loader mechanism.
 
-File: `META-INF/services/io.swagger.oas.integration.api.OpenAPIConfigBuilder`:
+File: `META-INF/services/io.swagger.v3.oas.integration.api.OpenAPIConfigBuilder`:
 
 ```
 foo.bar.YourBuilderImplementationClass
@@ -873,7 +873,7 @@ Property | Data type | Equivalent init param
 --- | --- | ---
 `filterClass` | String | `openApi.configuration.filterClass`
 
-custom implementation of `io.swagger.core.filter.OpenAPISpecFilter`, invoked after resolving the spec to filter out or modify parts of the spec.
+custom implementation of `io.swagger.v3.core.filter.OpenAPISpecFilter`, invoked after resolving the spec to filter out or modify parts of the spec.
 
 ---
 
@@ -881,7 +881,7 @@ Property | Data type | Equivalent init param
 --- | --- | ---
 `readerClass` | String | `openApi.configuration.readerClass`
 
-custom implementation of `io.swagger.oas.integration.api.OpenApiReader`
+custom implementation of `io.swagger.v3.oas.integration.api.OpenApiReader`
 
 ---
 
@@ -889,7 +889,7 @@ Property | Data type | Equivalent init param
 --- | --- | ---
 `scannerClass` | String | `openApi.configuration.scannerClass`
 
-custom implementation of `io.swagger.oas.integration.api.OpenApiScanner`
+custom implementation of `io.swagger.v3.oas.integration.api.OpenApiScanner`
 
 ---
 
