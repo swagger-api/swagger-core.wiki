@@ -809,6 +809,7 @@ depending on the environment/context, specifically:
 
 Out of the box, in addition to `JaxrsApplicationAndAnnotationScanner`, Swagger provides:
 
+* **Since 2.0.10** `io.swagger.v3.jaxrs2.integration.JaxrsApplicationAndResourcePackagesAnnotationScanner`: as `JaxrsApplicationAndAnnotationScanner` but not considering resources in classpath if `resourcePackages` is not defined. This behaves as `JaxrsApplicationAndAnnotationScanner` in versions up to `2.0.6` (see also [#3284](https://github.com/swagger-api/swagger-core/pull/3284) and [#3283](https://github.com/swagger-api/swagger-core/pull/3283))
 * `io.swagger.v3.jaxrs2.integration.JaxrsAnnotationScanner`: as `JaxrsApplicationAndAnnotationScanner` but not considering resources defined in JAX-RS application instance.
 * `io.swagger.v3.jaxrs2.integration.JaxrsApplicationScanner`: only considering resources defined in JAX-RS application instance.
 * `io.swagger.v3.oas.integration.GenericOpenApiScanner`: only considering resources defined in configuration `resourceClasses` or `resourcePackages`.
