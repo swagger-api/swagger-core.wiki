@@ -23,7 +23,7 @@ In most scenarios, a single dependency to `swagger-jaxrs2` added to the project 
 ```
 
 As detailed in [Quick start](Swagger-2.X---Getting-started#Quick-start) a zero config integration can be obtained by adding one more dependency
-to `swagger-jaxrs2-servlet-initializer` (a [ServletContainerInitializer](https://javaee.github.io/javaee-spec/javadocs/javax/servlet/ServletContainerInitializer.html) implementation which resolves JAX-RS resources from servlet classes):
+to `swagger-jaxrs2-servlet-initializer` (or `swagger-jaxrs2-servlet-initializer-v2`, see below) (a [ServletContainerInitializer](https://javaee.github.io/javaee-spec/javadocs/javax/servlet/ServletContainerInitializer.html) implementation which resolves JAX-RS resources from servlet classes):
 
 ```xml
   <dependencies>
@@ -31,18 +31,36 @@ to `swagger-jaxrs2-servlet-initializer` (a [ServletContainerInitializer](https:/
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
       <artifactId>swagger-jaxrs2</artifactId>
-      <version>2.0.0</version>
+      <version>2.1.1</version>
     </dependency>
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
       <artifactId>swagger-jaxrs2-servlet-initializer</artifactId>
-      <version>2.0.0</version>
+      <version>2.1.1</version>
+    </dependency>
+  </dependencies>
+```
+or since version `2.1.2` *better* (see #3412):
+
+```xml
+  <dependencies>
+    ...
+    <dependency>
+      <groupId>io.swagger.core.v3</groupId>
+      <artifactId>swagger-jaxrs2</artifactId>
+      <version>2.1.2</version>
+    </dependency>
+    <dependency>
+      <groupId>io.swagger.core.v3</groupId>
+      <artifactId>swagger-jaxrs2-servlet-initializer-v2</artifactId>
+      <version>2.1.2</version>
     </dependency>
   </dependencies>
 ```
 
 
-There are however scenarios in which the dependency to `swagger-jaxrs2-servlet-initializer` is not necessary, as Swagger integration mechanism is capable
+
+There are however scenarios in which the dependency to `swagger-jaxrs2-servlet-initializer` (or `swagger-jaxrs2-servlet-initializer-v2`, see above) is not necessary, as Swagger integration mechanism is capable
 of identifying resources from the ones configured by the JAX-RS environment, even without swagger specific settings; these include:
 
 * Resources defined via JAX-RS `Application.getClasses()` - see [Jersey](https://github.com/swagger-api/swagger-samples/tree/2.0/java/java-jersey2-appclasses) and [RESTEasy](https://github.com/swagger-api/swagger-samples/tree/2.0/java/java-resteasy-appclasses) samples.
