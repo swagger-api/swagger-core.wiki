@@ -44,12 +44,30 @@ Integrating `swagger-core` into a JAX-RS application can be as easy as adding it
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
       <artifactId>swagger-jaxrs2</artifactId>
-      <version>2.0.0</version>
+      <version>2.1.1</version>
     </dependency>
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
       <artifactId>swagger-jaxrs2-servlet-initializer</artifactId>
-      <version>2.0.0</version>
+      <version>2.1.1</version>
+    </dependency>
+  </dependencies>
+```
+
+or since version `2.1.2` *better* (see #3412):
+
+```xml
+  <dependencies>
+    ...
+    <dependency>
+      <groupId>io.swagger.core.v3</groupId>
+      <artifactId>swagger-jaxrs2</artifactId>
+      <version>2.1.2</version>
+    </dependency>
+    <dependency>
+      <groupId>io.swagger.core.v3</groupId>
+      <artifactId>swagger-jaxrs2-servlet-initializer-v2</artifactId>
+      <version>2.1.2</version>
     </dependency>
   </dependencies>
 ```
@@ -194,7 +212,7 @@ components:
 ``` 
 
 In this case resources are identified and provided to `swagger-core` engine by the `swagger-jaxrs2-servlet-initializer`; there are however
-several scenarios in which the dependency to `swagger-jaxrs2-servlet-initializer` is not necessary, as Swagger integration mechanism is capable
+several scenarios in which the dependency to `swagger-jaxrs2-servlet-initializer` (or `swagger-jaxrs2-servlet-initializer-v2`, see above) is not necessary, as Swagger integration mechanism is capable
 of identifying resources from the ones configured by the JAX-RS environment, even without swagger specific settings (e.g. `Application.getClasses()`, `resourcePackages` Jersey init parameter, and more.
 
 For example, adding `io.swagger.v3.jaxrs2.integration.resources` to Jersey 2 container servlet/filter `jersey.config.server.provider.packages` init param is by itself sufficient to integrate Swagger and have it scan and expose resolved spec. (in `servlet-context-path/openapi.json` or `servlet-context-path/openapi.yaml`).
