@@ -1648,7 +1648,7 @@ components:
 
 * **the [javadocs](http://docs.swagger.io/swagger-core/v2.1.4/apidocs/io/swagger/v3/oas/annotations/security/SecurityScheme.html)**
 * **[test resource classes](https://github.com/swagger-api/swagger-core/blob/v2.1.4/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/SecurityResource.java)**
-* **[jaxrs2 tests](https://github.com/swagger-api/swagger-core/blob/v2.1.4/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/security/SecurityTests.java)**
+* **[jaxrs2 tests](https://github.com/swagger-api/swagger-core/blob/v2.1.4/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/security/SecurityTest.java)**
 
 
 ###  [@SecurityRequirement](http://docs.swagger.io/swagger-core/v2.1.4/apidocs/io/swagger/v3/oas/annotations/security/SecurityRequirement.html)
