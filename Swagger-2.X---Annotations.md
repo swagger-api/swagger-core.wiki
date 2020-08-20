@@ -1219,7 +1219,7 @@ servers:
 ```
 
 **For further details about this annotation, usage and edge cases, check out the javadocs [@Server](http://docs.swagger.io/swagger-core/v2.1.4/apidocs/io/swagger/v3/oas/annotations/servers/Server.html))
-and usage examples in specific [test class](https://github.com/swagger-api/swagger-core/tree/2.0/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/ServersResource.java) and [other tests](https://github.com/swagger-api/swagger-core/tree/2.0/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources).**
+and usage examples in specific [test class](https://github.com/swagger-api/swagger-core/tree/master/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/ServersResource.java) and [other tests](https://github.com/swagger-api/swagger-core/tree/master/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources).**
 
 **Note: class level servers annotation are supported in latest `2.0.0-SNAPSHOT` and next release**
 
@@ -1730,7 +1730,7 @@ components:
 
 * **the [javadocs](http://docs.swagger.io/swagger-core/v2.1.4/apidocs/io/swagger/v3/oas/annotations/security/SecurityRequirement.html)**
 * **[test resource classes](https://github.com/swagger-api/swagger-core/blob/v2.1.4/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/resources/SecurityResource.java)**
-* **[jaxrs2 tests](https://github.com/swagger-api/swagger-core/blob/v2.1.4/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/security/SecurityTests.java)**
+* **[jaxrs2 tests](https://github.com/swagger-api/swagger-core/blob/v2.1.4/modules/swagger-jaxrs2/src/test/java/io/swagger/v3/jaxrs2/annotations/security/SecurityTest.java)**
 
 ----
 
