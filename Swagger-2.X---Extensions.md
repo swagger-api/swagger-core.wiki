@@ -56,7 +56,7 @@ Would allow you to override the title from a system-property.
 
 ### Filters
 
-You can provide an [OpenAPISpecFilter](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-core/src/main/java/io/swagger/v3/core/filter/OpenAPISpecFilter.java) implementation in [configuration](#configuration)
+You can provide an [OpenAPISpecFilter](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-core/src/main/java/io/swagger/v3/core/filter/OpenAPISpecFilter.java) implementation in [Configuration](Swagger-2.X---Integration-and-configuration#configuration)
 to be able to filter out or even completely change the resolved definition.
 
 When implementing the filter, extending [AbstractSpecFilter](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-core/src/main/java/io/swagger/v3/core/filter/AbstractSpecFilter.java) is probably the most
