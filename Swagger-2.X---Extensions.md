@@ -86,15 +86,18 @@ public class NoPetOperationsFilter extends AbstractSpecFilter {
 check out the [tests](https://github.com/swagger-api/swagger-core/tree/master/modules/swagger-core/src/test/java/io/swagger/v3/core/filter/resources) for some additional examples of filter usage.
 
 
-When relying on [provided JAX-RS resources](Swagger-2.X---Integration-and-configuration#OpenApiResource) to expose the API (since version 2.0.8 also using maven or gradle plugin), this filter will be applied
-automatically, otherwise, e.g. when serving the definiton from own servlet or resource, you can apply it for example like:
+When relying on [provided JAX-RS resources](Swagger-2.X---Integration-and-configuration#OpenApiResource) to expose the API (since version 2.0.8 also using maven or gradle plugin), the filter defined in configuration will be applied
+automatically, otherwise, e.g. when serving the definition from own servlet or resource, you can apply it for example like:
+
+```java
 
     OpenAPI oas = resolveDefinition()
-    OpenAPISpecFilter
+    OpenAPISpecFilter filterImpl = my.custom.Filter;
     SpecFilter f = new SpecFilter();
     oas = f.filter(oas, filterImpl, getQueryParams(uriInfo.getQueryParameters()), getCookies(headers),
             getHeaders(headers));
 
+```
 
 ### Configure a custom scanner
 
