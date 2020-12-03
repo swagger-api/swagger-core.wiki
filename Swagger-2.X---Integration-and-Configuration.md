@@ -934,6 +934,16 @@ Since 2.0.6 | `objectMapperProcessorClass` | String | `openApi.configuration.obj
 
 implementation of [io.swagger.v3.oas.integration.api.ObjectMapperProcessor](https://github.com/swagger-api/swagger-core/blob/master/modules/swagger-integration/src/main/java/io/swagger/v3/oas/integration/api/ObjectMapperProcessor.java) interface, allowing to customize Jackson object mapper in use.
 
+Since 2.1.6 `ObjectMapperProcessor` is now defining 2 more methods `processOutputJsonObjectMapper` and `processOutputYamlObjectMapper` to customize the "output mapper" used for serialization of resolved output.
+
+---
+
+Since |Property | Data type | Equivalent init param
+--- | --- | --- | ---
+Since 2.1.6 | `sortOutput` | true/false | `openApi.configuration.sortOutput`
+
+see https://github.com/swagger-api/swagger-core/pull/3740#issue-532125507
+
 ### Configuration file example
 
 ```json
