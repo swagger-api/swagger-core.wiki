@@ -1,6 +1,26 @@
 **NOTE: Swagger Core 2.X produces [OpenApi 3.0](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md) definition files. For more information, check out the [OpenAPI specification repository](https://github.com/OAI/OpenAPI-Specification).**
 If you're looking for swagger 1.5.X and OpenApi 2.0, please refer to [1.5.X JAX-RS Setup](Swagger-Core-JAX-RS-Project-Setup-1.5.X) 
 
+----
+
+### NOTE: Jakarta namespace support (since version 2.1.7)
+
+Since version 2.1.7 Swagger Core supports also Jakarta namespace, with a parallel set of artifacts with `-jakarta` suffix, providing the same functionality as the "standard" `javax` namespace ones.
+
+While behaviour described in this documentation is the same for both namespaces, artifact IDs, JEE / Jakarta EE versions and Jackson versions mentioned
+refer to `javax` namespace.
+
+If you are using jakarta namespace:
+
+* when you read artifact IDs in the form: `swagger-*` (e.g. `swagger-core`), replace them with `swagger-*-jakarta` (e.g. `swagger-core-jakarta`)
+* when you read `javax.*` in package names, replace that with `jakarta` (e.g `jakarta.ws.rs.GET`)
+* when JEE / Jakarta EE dependencies are provided in examples, replace their version with Jakarta EE 9 versions.
+* When Jackson dependencies are provided in examples, add the `jakarta` classifier for artifacts supporting it. See [Jackson release notes](https://github.com/FasterXML/jackson/wiki/Jackson-Release-2.12#new-modules-status-changes)
+  `Jakarta` namespace Swagger Core artifacts need Jackson 2.12+
+
+----
+
+
 ## Customising the Swagger Definition
 
 If for any reason you need to customise the generated OpenAPI definition beyond what is possible with the [annotations](Swagger-2.X---Annotations),
