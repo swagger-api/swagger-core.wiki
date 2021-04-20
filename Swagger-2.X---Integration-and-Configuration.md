@@ -964,6 +964,15 @@ Since 2.1.6 | `sortOutput` | true/false | `openApi.configuration.sortOutput`
 
 see https://github.com/swagger-api/swagger-core/pull/3740#issue-532125507
 
+---
+
+Since |Property | Data type | Equivalent init param
+--- | --- | --- | ---
+Since 2.1.9 | `alwaysResolveAppPath` | true/false | `openApi.configuration.alwaysResolveAppPath`
+
+Since version `2.1.9` [#3936](https://github.com/swagger-api/swagger-core/pull/3936) a new boolean configuration parameter `alwaysResolveAppPath` is available: if set to `true` `@ApplicationPath` annotation applied to a JAX-RS `Application` class will be considered also at build time (e.g. via maven/gradle plugin or programmatic execution) and when exposing via a separate app (e.g. via `OpenAPIServlet`). 
+
+
 ### Configuration file example
 
 ```json
