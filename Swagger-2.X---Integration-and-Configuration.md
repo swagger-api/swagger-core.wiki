@@ -60,7 +60,7 @@ to `swagger-jaxrs2-servlet-initializer` (or `swagger-jaxrs2-servlet-initializer-
     </dependency>
   </dependencies>
 ```
-or since version `2.1.2` *better* (see #3412):
+or since version `2.1.2` *better* (see [#3412](https://github.com/swagger-api/swagger-core/issues/3412)):
 
 ```xml
   <dependencies>
