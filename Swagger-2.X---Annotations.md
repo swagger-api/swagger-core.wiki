@@ -1639,7 +1639,6 @@ An example:
 ```java
 @SecurityScheme(name = "myOauth2Security",
            type = "oauth2",
-           in = "header",
            flows = @OAuthFlows(
                    implicit = @OAuthFlow(authorizationUrl = "http://url.com/auth",
                            scopes = @Scopes(name = "write:pets", description = "modify pets in your account"))))
@@ -1654,7 +1653,6 @@ components:
   securitySchemes:
     myOauth2Security:
       type: oauth2
-      in: header
       flows:
         implicit:
           authorizationUrl: http://url.com/auth
@@ -1686,7 +1684,6 @@ An example:
 ```java
 @SecurityScheme(name = "myOauth2Security",
         type = "oauth2",
-        in = "header",
         flows = @OAuthFlows(
                 implicit = @OAuthFlow(authorizationUrl = "http://url.com/auth",
                         scopes = @Scopes(name = "write:pets", description = "modify pets in your account"))))
@@ -1736,7 +1733,6 @@ components:
   securitySchemes:
     myOauth2Security:
       type: oauth2
-      in: header
       flows:
         implicit:
           authorizationUrl: http://url.com/auth
