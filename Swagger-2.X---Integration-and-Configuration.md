@@ -4,6 +4,10 @@ If you're looking for swagger 1.5.X and OpenApi 2.0, please refer to [1.5.X JAX-
 This page details integration and configuration of Swagger, please also check out [Quick start](Swagger-2.X---Getting-started#full-control-of-your-api-definition) and [annotations](Swagger-2.X---Annotations)
 
 ----
+**NOTE:** Since version 2.2.0 Swagger Core supports OpenAPI 3.1; see [this page](https://github.com/swagger-api/swagger-core/wiki/Swagger-2.X---OpenAPI-3.1) for details
+
+----
+
 
 ### NOTE: Jakarta namespace support (since version 2.1.7)
 
@@ -972,6 +976,14 @@ Since 2.1.9 | `alwaysResolveAppPath` | true/false | `openApi.configuration.alway
 
 Since version `2.1.9` [#3936](https://github.com/swagger-api/swagger-core/pull/3936) a new boolean configuration parameter `alwaysResolveAppPath` is available: if set to `true` `@ApplicationPath` annotation applied to a JAX-RS `Application` class will be considered also at build time (e.g. via maven/gradle plugin or programmatic execution) and when exposing via a separate app (e.g. via `OpenAPIServlet`). 
 
+---
+
+Since | Property    | Data type | Equivalent init param
+--- |-------------| --- | ---
+Since 2.2.0 | `openAPI31` | true/false | `openApi.configuration.openAPI31`
+
+Since version `2.2.0` a new boolean configuration parameter `openAPI31` is available: if set to `true` 
+the resolved spec will be processed to convert it into a `3.1.0` specification by updating the version and converting any incompatible construct into the one supoorted in 3.1
 
 ### Configuration file example
 

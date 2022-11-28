@@ -28,6 +28,7 @@
   * [Configure a custom scanner](Swagger-2.X---Extensions#configure-a-custom-scanner)
   * [Extending Reader](Swagger-2.X---Extensions#extending-reader)
   * [Extending core Resolver](Swagger-2.X---Extensions#extending-core-resolver)
+* [[OpenAPI 3.1 Support|Swagger-2.X---OpenAPI-3.1]]
 * [[Not using Maven|Swagger-2.X---Not-using-Maven]]
 * [[Migration from 1.5|Swagger-2.X---Migration-from-1.5]]
 ###### Integration 1.5.X

@@ -1,6 +1,8 @@
 **NOTE: Swagger Core 2.X produces [OpenApi 3.0](https://github.com/OAI/OpenAPI-Specification/blob/3.0.1/versions/3.0.1.md) definition files.**
 If you're looking for swagger 1.5.X and OpenApi 2.0, please refer to [1.5.X JAX-RS Setup](Swagger-Core-JAX-RS-Project-Setup-1.5.X) 
 
+----
+**NOTE:** Since version 2.2.0 Swagger Core supports OpenAPI 3.1; see [this page](https://github.com/swagger-api/swagger-core/wiki/Swagger-2.X---OpenAPI-3.1) for details
 
 ----
 
@@ -64,12 +66,12 @@ Integrating `swagger-core` into a JAX-RS application can be as easy as adding it
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
       <artifactId>swagger-jaxrs2</artifactId>
-      <version>2.1.1</version>
+      <version>2.2.7</version>
     </dependency>
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
       <artifactId>swagger-jaxrs2-servlet-initializer</artifactId>
-      <version>2.1.1</version>
+      <version>2.2.7</version>
     </dependency>
   </dependencies>
 ```
@@ -82,12 +84,12 @@ or since version `2.1.2` *better* (see #3412):
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
       <artifactId>swagger-jaxrs2</artifactId>
-      <version>2.1.2</version>
+      <version>2.2.7</version>
     </dependency>
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
       <artifactId>swagger-jaxrs2-servlet-initializer-v2</artifactId>
-      <version>2.1.2</version>
+      <version>2.2.7</version>
     </dependency>
   </dependencies>
 ```
@@ -452,3 +454,7 @@ The relevant code is the [index.html file](https://github.com/swagger-api/swagge
 ## Dig deeper
 
 For further scenarios, documentation and samples, check out [Integration and configuration](Swagger-2.X---Integration-and-configuration).
+
+## OpenAPI 3.1 Support
+ 
+[OpenAPI 3.1 support](Swagger-2.X---OpenAPI-3.1) details OAS 3.1 support in Swagger Core and Swagger Parser
