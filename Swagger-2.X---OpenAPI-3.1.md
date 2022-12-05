@@ -409,6 +409,9 @@ and/or [Draft 2020-12](https://json-schema.org/specification-links.html#2020-12)
 * ✅ `anyOf`
 * ✅ `oneOf`
 * ✅ `items`
+* ✅ `maxItems`
+* ✅ `minItems`
+* ✅ `pattern`
 * ✅ `const`
 * ✅ (**3.1**) `patternProperties`
 * ✅ (**3.1**) `contains`
