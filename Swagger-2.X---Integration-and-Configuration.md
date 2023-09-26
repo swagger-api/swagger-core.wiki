@@ -985,6 +985,14 @@ Since 2.2.0 | `openAPI31` | true/false | `openApi.configuration.openAPI31`
 Since version `2.2.0` a new boolean configuration parameter `openAPI31` is available: if set to `true` 
 the resolved spec will be processed to convert it into a `3.1.0` specification by updating the version and converting any incompatible construct into the one supoorted in 3.1
 
+---
+
+Since |Property | Data type | Equivalent init param
+--- | --- | --- | ---
+Since 2.2.17 | `defaultResponseCode` | String | `openApi.configuration.defaultResponseCode`
+
+Allows to set the code used when resolving responses with no http status code annotation
+
 ### Configuration file example
 
 ```json
