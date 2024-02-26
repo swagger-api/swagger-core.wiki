@@ -552,8 +552,7 @@ the same behavior of 3.0 with appropriate options.
 The goal is also to apply the same mechanism for 3.0 specification, adapted to comply with OAS 3.0 dereference rules.
 
 The main difference is that when invoked with `options.setResolve(true)` (without `resolveFully`) for 3.1 specs, external references are replaced with their content inline (similar to `resolveFully`) instead 
-of being added to the root document `components` and with the original `$ref` updated to point to the local target as it's the case for 3.0. Internal references behavior is the same in
-3.0 and 3.1.
+of being added to the root document `components` and with the original `$ref` updated to point to the local target as it's the case for 3.0. Internal references behavior for parameters and responses  changes from  3.0 to 3.1. If the 3.0 behavior is needed resolveFully option must be set to true.
 
 
 
