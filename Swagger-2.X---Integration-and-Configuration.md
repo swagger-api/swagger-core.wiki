@@ -980,12 +980,24 @@ Since version `2.1.9` [#3936](https://github.com/swagger-api/swagger-core/pull/3
 
 Since | Property    | Data type | Equivalent init param
 --- |-------------| --- | ---
-Since 2.2.0 | `openAPI31` | true/false | `openApi.configuration.openAPI31`
+Since 2.2.12 | `openAPI31` | true/false | `openApi.configuration.openAPI31`
 
-Since version `2.2.0` a new boolean configuration parameter `openAPI31` is available: if set to `true` 
-the resolved spec will be processed to convert it into a `3.1.0` specification by updating the version and converting any incompatible construct into the one supoorted in 3.1
+Since version `2.2.12` boolean configuration parameter `openAPI31` is available: if set to `true` 
+the resolved spec will be processed into a `3.1.0` specification by resolving according to OAS 3.1 rules (e.g. $refs siblings) and using specific 3.1 annotations when available.
 
 ---
+
+---
+(by using `convertToOpenapi31=true`)
+Since | Property    | Data type | Equivalent init param
+--- |-------------| --- | ---
+Since 2.2.12 | `convertToOpenapi31` | true/false | `openApi.configuration.convertToOpenapi31` (DEPRECATED)
+
+Since version `2.2.12`  boolean configuration parameter `convertToOpenapi31` is available: if set to `true` 
+the resolved spec will be processed to convert it into a `3.1.0` specification by updating the version and converting any incompatible construct into the one supoorted in 3.1. THIS IS DEPRECATED. USE `openapi31` instead
+
+---
+
 
 Since |Property | Data type | Equivalent init param
 --- | --- | --- | ---
