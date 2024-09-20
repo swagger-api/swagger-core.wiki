@@ -6,8 +6,8 @@ If you're looking for swagger 1.5.X and OpenApi 2.0, please refer to [1.5.X JAX-
 ## OpenAPI 3.1 support 
 
 Swagger Core [2.2.0 release](https://github.com/swagger-api/swagger-core/releases/tag/v2.2.0) has introduced support 
-for OpenAPI 3.1 / JSON Schema 2020/12 in terms of representation, (de)serialization and partial support 
-of annotations and code-first spec resolution (ongoing effort).
+for OpenAPI 3.1 / JSON Schema 2020/12 in terms of representation, (de)serialization and support 
+of annotations and code-first spec resolution (since 2.2.14).
 
 Swagger Parser [2.1.0 release](https://github.com/swagger-api/swagger-parser/releases/tag/v2.1.0) has introduced support for 
 OpenAPI 3.1 / JSON Schema 2020/12 in terms of parsing, validation and dereferencing/resolving.
@@ -15,9 +15,7 @@ OpenAPI 3.1 / JSON Schema 2020/12 in terms of parsing, validation and dereferenc
 We have opted to provide such support within the 2.x line of Swagger Core and Parser, to allow using the same artifacts 
 and APIs used for OAS 3.0, with the differences and caveats detailed below
 
-As of November 2022, support for code-first OAS 3.1 specification resolution and annotations is an ongoing effort, 
-with 3.1 currently provided via conversion from generated 3.0. "Full" 3.1 support via native annotations and enhanced resolving is on its way.
-This page will be updated to sync with progress in this area.
+As of September 2024, support for code-first OAS 3.1 specification resolution and annotations is provided "natively" typically by setting `openapi31` property of configuration to `true`. Conversion from generated 3.0 to 3.1 is still available (by using `convertToOpenAPI31=true`) but deprecated and way less complete than "native" option.
 
 * [Foreword](#foreword)
 * [OpenAPI 3.1 support in Swagger Core](#openapi-31-support-in-swagger-core)
@@ -515,12 +513,9 @@ will possibly result in an incorrect specifications for any fields which are dif
 
 ### Resolution - Core, JAX-RS, Annotations
 
-As of November 2022, support for code-first OAS 3.1 specification resolution and annotations is an ongoing effort,
-with 3.1 currently provided via conversion from generated 3.0. "Full" 3.1 support via native annotations and enhanced resolving is on its way.
-This page will be updated to sync with progress in this area.
+As of September 2024, support for code-first OAS 3.1 specification is available via "native" processing of OAS 3.1 constructs.
 
-Since version `2.2.0` a new boolean [configuration property](Swagger-2.X---Integration-and-configuration#configuration) `openAPI31` is available: if set to `true`
-the resolved spec will be processed to convert it into a `3.1.0` specification by updating the version and converting any incompatible construct into the one supported in 3.1
+Since version `2.2.14` a boolean [configuration property](Swagger-2.X---Integration-and-configuration#configuration) `openAPI31` is available: if set to `true` the resolved spec will be created as OAS 3.1 by resolving according to OAS 3.1 rules (e.g. $refs siblings) and using specific 3.1 annotations when available.
 
 
 ## OpenAPI 3.1 support in Swagger Parser
