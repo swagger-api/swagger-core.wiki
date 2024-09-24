@@ -987,7 +987,6 @@ the resolved spec will be processed into a `3.1.0` specification by resolving ac
 
 ---
 
----
 (by using `convertToOpenapi31=true`)
 Since | Property    | Data type | Equivalent init param
 --- |-------------| --- | ---
@@ -1004,6 +1003,23 @@ Since |Property | Data type | Equivalent init param
 Since 2.2.17 | `defaultResponseCode` | String | `openApi.configuration.defaultResponseCode`
 
 Allows to set the code used when resolving responses with no http status code annotation
+
+---
+
+Since | Property    | Data type | Equivalent init param
+--- |-------------| --- | ---
+Since 2.2.24 | `schemaResolution` | `DEFAULT`/`INLINE`/`ALL_OF` | `openApi.configuration.schemaResolution`
+
+Since version `2.2.24` configuration parameter `schemaResolution` is available.
+
+It allows to specify how object schemas and object properties within schemas are resolved for OAS 3.0 specification:
+
+* `DEFAULT`: object schemas are bundled into `components/schemas` and schemas or properties referring to them are resolved as Reference Schema ( with `$ref` field populated and no other fields). This is the default when config property is not provided and in versions < 2.2.24.
+
+* `ALL_OF`: object schemas are bundled into `components/schemas` and schemas or properties referring to them are resolved as Reference Schema in an item of an `allOf` array field, along with any sibling fields resolved into a second `allOf` array item. 
+
+* `INLINE`: object schemas are NOT bundled into `components/schemas` but are resolved into "inline" schemas, therefore not adding any reusable schema in `components/schemas`
+
 
 ### Configuration file example
 
