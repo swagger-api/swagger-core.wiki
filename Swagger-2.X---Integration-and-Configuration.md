@@ -1014,12 +1014,19 @@ Since version `2.2.24` configuration parameter `schemaResolution` is available.
 
 It allows to specify how object schemas and object properties within schemas are resolved for OAS 3.0 specification:
 
-* `DEFAULT`: object schemas are bundled into `components/schemas` and schemas or properties referring to them are resolved as Reference Schema ( with `$ref` field populated and no other fields). This is the default when config property is not provided and in versions < 2.2.24.
+**`DEFAULT`**: object schemas are bundled into components/schemas and schemas or properties referring to them are resolved as Reference Schema ( with `$ref` field populated and no other fields). This is the default when config property is not provided and in versions < 2.2.24. It can causes the issues detailed above.
 
-* `ALL_OF`: object schemas are bundled into `components/schemas` and schemas or properties referring to them are resolved as Reference Schema in an item of an `allOf` array field, along with any sibling fields resolved into a second `allOf` array item. 
+**`ALL_OF`**: object schemas are bundled into components/schemas and schemas or properties referring to them are resolved as Reference Schema in an item of an `allOf` array field, along with any sibling fields resolved into a second `allOf` array item.
 
-* `INLINE`: object schemas are NOT bundled into `components/schemas` but are resolved into "inline" schemas, therefore not adding any reusable schema in `components/schemas`
+**`ALL_OF_REF`**: object schemas are bundled into components/schemas and schemas or properties referring to them are resolved as Reference Schema in an item of an `allOf` array field, along with any sibling fields resolved into the parent schema.
 
+Applying `ALL_OF` and `ALL_OF_REF`results in two similar schemas with a slight difference in behavior and tooling support, which is the reason why both options are allowed.
+
+**`INLINE`**: object schemas are resolved into "inline" schemas, therefore not referencing schemas in components/schemas.
+
+**NOTE**: `INLINE` can cause unexpected results or errors and is not recommended 
+
+see [OpenAPI-3.0-Schema-Resolution](https://github.com/swagger-api/swagger-core/wiki/OpenAPI-3.0-Schema-Resolution) for details
 
 ### Configuration file example
 
