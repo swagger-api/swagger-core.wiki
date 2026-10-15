@@ -1,3 +1,11 @@
+###### Swagger 3.X
+* [[Getting started|Swagger-3.X---Getting-started]]
+  * [What is it about?](Swagger-3.X---Getting-started#what-is-it-about)
+  * [Use the 2.X documentation](Swagger-3.X---Getting-started#use-the-2x-documentation)
+  * [Where to start](Swagger-3.X---Getting-started#where-to-start)
+  * [Requirements](Swagger-3.X---Getting-started#requirements)
+  * [Quick start](Swagger-3.X---Getting-started#quick-start)
+* [[Migration to 3.0|Swagger-3.X---Migration-from-2.X]]
 ###### Swagger 2.X
 * [[Getting started|Swagger-2.X---Getting-started]]
   * [What is it about?](Swagger-2.X---Getting-started#what-is-it-about)
