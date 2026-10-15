@@ -41,6 +41,7 @@
 * [[Annotations|Annotations 1.5.X]]
 
 ###### Migration Guides
+* [[swagger-core 2.X to 3.0|Swagger-3.X---Migration-from-2.X]]
 * [[swagger-core 1.3 to 1.5|1.3--1.5-Migration]]
 
 ###### Tutorials 1.5.X
