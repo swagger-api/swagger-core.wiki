@@ -7,7 +7,7 @@
 Swagger Core 3.0 is a major release:
 
 * **Java 17+** is required.
-* The runtime moves from **Jackson 2 to Jackson 3** (`tools.jackson`).
+* The runtime moves from **Jackson 2 to Jackson 3** (`tools.jackson`). Swagger Core 3.0 is **not compatible with Jackson 2**.
 * Only the **`jakarta.*`** namespace is supported (Jakarta EE 11 minimum). The parallel `javax` / `-jakarta` artifact sets are gone.
 * The Jakarta REST module is renamed: `swagger-jaxrs2` becomes **`swagger-rest`** (packages `io.swagger.v3.jaxrs2` become `io.swagger.v3.rest`).
 * OpenAPI support is unchanged: OAS 3.0 and 3.1.

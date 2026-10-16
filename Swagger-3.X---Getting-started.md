@@ -10,7 +10,7 @@ If you are looking for Swagger Core 2.X, please refer to [2.X Getting started](S
 What changed is the platform and the names:
 
 * Java 17+ is required.
-* Jackson 3 (`tools.jackson`) replaces Jackson 2.
+* Jackson 3 (`tools.jackson`) replaces Jackson 2. **Swagger Core 3.0 is not compatible with Jackson 2.**
 * Only the `jakarta.*` namespace is supported.
 * The Jakarta REST module `swagger-jaxrs2` is now `swagger-rest`, and its packages and some types were renamed.
 
@@ -34,6 +34,13 @@ Everything not covered by the table (annotations, configuration properties, scan
 ## Where to start
 
 The most common usage scenario is to integrate `swagger-rest` into an existing or new **Jakarta REST** project (**code-first**), to automatically provide and expose its API definition, kept in sync during the project lifecycle. That definition can feed API documentation (for example [swagger-ui](https://swagger.io/swagger-ui/)), client generation (for example [swagger-codegen](https://github.com/swagger-api/swagger-codegen)), and custom processing.
+
+The definition can also be resolved **at build time** with a plugin:
+
+* `swagger-maven-plugin` (`io.swagger.core.v3:swagger-maven-plugin:3.0.0`; in 3.0 there is no `-jakarta` variant). See the [module readme](https://github.com/swagger-api/swagger-core/tree/3.0.0/modules/swagger-maven-plugin/README.md).
+* `swagger-gradle-plugin` (plugin id `io.swagger.core.v3.swagger-gradle-plugin`, version `3.0.0`; needs a Gradle version compatible with Java 17+). See the [module readme](https://github.com/swagger-api/swagger-core/tree/3.0.0/modules/swagger-gradle-plugin/README.md).
+
+Both use the same resolving and configuration mechanisms as the runtime integration, so most of the documentation applies to both.
 
 Starting a new project? Follow the [Quick start](#quick-start) below, then continue with [Integration and configuration](Swagger-2.X---Integration-and-Configuration) and [Annotations](Swagger-2.X---Annotations), applying the renames above.
 
@@ -77,7 +84,62 @@ To keep all Swagger artifacts on the same version, import the BOM `io.swagger.co
 
 Just by adding the dependencies, an endpoint `<server_url>/<application_path>/openapi.json` (and `openapi.yaml`) is activated, exposing the OpenAPI definition of your application, resolved from its Jakarta REST resources. The endpoint is fully configurable; see [Integration and configuration](Swagger-2.X---Integration-and-Configuration).
 
-The resources and the resulting definition are the same as in 2.X, apart from the `jakarta.ws.rs` imports. See the [2.X quick start](Swagger-2.X---Getting-started#quick-start) for a complete resource example and the resolved result.
+Consider a simple application with a resource like this (3.0, `jakarta.ws.rs`):
+
+```java
+import io.swagger.v3.oas.annotations.Parameter;
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.Response;
+
+@Path("/pet")
+@Produces({"application/json"})
+public class PetResource {
+
+  @GET
+  @Path("/{petId}")
+  public Pet getPetById(@PathParam("petId") Long petId) {
+      // return pet
+      return new Pet();
+  }
+
+  @POST
+  @Consumes("application/json")
+  public Response addPet(
+      @Parameter(description = "Pet object that needs to be added to the store", required = true) Pet pet) {
+    // add pet
+    return Response.ok().entity("SUCCESS").build();
+  }
+}
+```
+
+and a model class:
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Pet {
+  private long id;
+  private String name;
+  private List<Tag> tags = new ArrayList<>();
+
+  public long getId() { return id; }
+  public void setId(long id) { this.id = id; }
+
+  public String getName() { return name; }
+  public void setName(String name) { this.name = name; }
+
+  public List<Tag> getTags() { return tags; }
+  public void setTags(List<Tag> tags) { this.tags = tags; }
+}
+```
+
+The annotations, the resolved definition and everything else work as described in the [2.X quick start](Swagger-2.X---Getting-started#quick-start), which also shows the resolved result. Note that the 2.X example uses `javax.ws.rs` imports and JAXB annotations; in 3.0 use `jakarta.ws.rs`.
 
 ## Dig deeper
 
