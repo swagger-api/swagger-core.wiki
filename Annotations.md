@@ -13,7 +13,7 @@
 In order to generate the Swagger documentation, swagger-core offers a set of annotations to declare and manipulate the output. The swagger-core output is compliant with [Swagger Specification](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/1.2.md). A user is not required to be familiar with the full aspects of the Swagger Specification in order to use it, but as a reference it may answer a few questions regarding the generated output.
 This page introduces the annotations provided by swagger-core. They are grouped into three - the annotation to declare the resource, the set of annotations to declare an operation, and the set of annotations that declare API models.
 
-The documentation for each annotation is meant as an overview of its usage. Each annotation also has links to its javadocs (both on the header and at the end of the overview). The javadocs provide you with additional information about each annotation, especially dealing with some edge cases.
+The documentation for each annotation is meant as an overview of its usage.
 
 At the very least, `@Api` is required to declare an API resource and `@ApiOperation` is required to declare an API operation. Without having those two combined, no output will be generated. Servlets require `@ApiImplicitParam` to define the method parameters whereas JAX-RS based application can utilize the basic `@XxxxParam` annotations (`@QueryParam`, `@PathParam`...).
 
@@ -24,8 +24,6 @@ Table of contents:
 * [Resource API Declaration](#resource-api-declaration)
 * [Operation Declaration](#operation-declaration)
 * [Model Declaration](#model-declaration)
-
-**For your convenience, the [javadocs](http://docs.swagger.io/swagger-core/v1.3.12/apidocs) are available as well.**
 
 
 ## Quick Annotation Overview
@@ -46,7 +44,7 @@ Name | Description
 
 ## Resource API Declaration
 
-### [@Api](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/Api.html)
+### @Api
 
 The `@Api` is used to declare a Swagger resource API. It serves a double purpose - it affects the Resource Listing *and* the API Declaration. Only classes that are annotated with `@Api` will be scanned by Swagger.
 
@@ -105,11 +103,9 @@ New in **1.3.7**: You can now define a specific `basePath` for a given API.
 
 New in **1.3.8**: The boolean `hidden` property was added to the annotation. This can be used to entirely hide an @Api even if it declared. This is especially useful when using sub-resources to remove unwanted artifacts.
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/Api.html).**
-
 ## Operation Declaration
 
-### [@ApiOperation](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiOperation.html)
+### @ApiOperation
 
 The `@ApiOperation` is used to declare a single operation within an API resource. An operation is considered a unique combination of a path and a HTTP method. Only methods that are annotated with `@ApiOperation` will be scanned and added the API Declaration.
 
@@ -170,9 +166,7 @@ The output would be:
           .
 ```
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiOperation.html).**
-
-### [@ApiResponses](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiResponses.html), [@ApiResponse](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiResponse.html)
+### @ApiResponses, @ApiResponse
 
 It's a common practice to return errors (or other success messages) using HTTP status codes. While the general return type of an operation is defined in the [@ApiOperation](#apioperation), the rest of the return codes should be described using these annotations.
 
@@ -187,9 +181,7 @@ There's no difference in usage between usages (JAX-RS, Servlets or otherwise):
   public Response getPetById(...) {...}
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs ([@ApiResponses](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiResponses.html), [@ApiResponse](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiResponse.html))**.
-
-### [@Authorization](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/Authorization.html), [@AuthorizationScope](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/AuthorizationScope.html)
+### @Authorization, @AuthorizationScope
 
 These annotations are used as input to [@Api](#api) and [@ApiOperation](#apioperation) only, and not directly on the resources and operations. Once you've declared and configured which authorization schemes you support in your API, you can use these annotation to note which authorization scheme is required on a resource or a specific operation. The `@AuthorizationScope` is specific to the case of an OAuth2 authorization scheme where you may want to specify specific supported scopes.
 
@@ -226,9 +218,7 @@ The output would be:
   }
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs ([@Authorization](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/Authorization.html), [@AuthorizationScope](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/AuthorizationScope.html))**.
-
-### [@ApiParam](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiParam.html)
+### @ApiParam
 
 The `@ApiParam` is used solely with the JAX-RS parameter annotations (`@PathParam`, `@QueryParam`, `@HeaderParam`, `@FormParam` and in JAX-RS 2, `@BeanParam`). While swagger-core scans these annotations by default, the `@ApiParam` can be used to add more details on the parameters or change the values as they are read from the code.
 
@@ -271,9 +261,7 @@ The output would be:
           ]
 ```
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiParam.html).**
-
-### [@ApiImplicitParam](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiImplicitParam.html), [@ApiImplicitParams](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiImplicitParams.html)
+### @ApiImplicitParam, @ApiImplicitParams
 
 You may wish you describe operation parameters manually. This can be for various reasons, for example:
 * Using Servlets which don't use JAX-RS annotations.
@@ -327,11 +315,9 @@ In the above sample we can see a Servlet definition with several parameters. The
           ]
 ```
 
-**For further details about this annotation, usage and edge cases, check out the javadocs ([@ApiImplicitParam](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiImplicitParam.html), [@ApiImplicitParams](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiImplicitParams.html))**.
-
 ## Model Declaration
 
-### [@ApiModel](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiModel.html)
+### @ApiModel
 
 Swagger-core builds the model definitions based on the references to them throughout the API introspection. The `@ApiModel` allows you to manipulate the meta data of a model from a simple description or name change to a definition of polymorphism.
 
@@ -394,9 +380,7 @@ The output for this would be:
 }
 ```
 
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiModel.html).**
-
-### [@ApiModelProperty](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiModelProperty.html)
+### @ApiModelProperty
 
 While swagger-core will introspect fields and setters/getters, it will also read and process JAXB annotations. The `@ApiModelProperty` allows controlling Swagger-specific definitions such as allowed values, and additional notes. It also offers additional filtering properties in case you want to hide the property in certain scenarios.
 
@@ -426,5 +410,3 @@ The output of it would be:
         }
       }
 ```
-
-**For further details about this annotation, usage and edge cases, check out the [javadocs](http://docs.swagger.io/swagger-core/v1.3.12/apidocs/index.html?com/wordnik/swagger/annotations/ApiModelProperty.html).**
